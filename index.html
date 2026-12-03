@@ -1,462 +1,787 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
-        <meta name="author" content="" />
-        <title>Resume</title>
-        <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
-        <!-- Font Awesome icons (free version)-->
-        <!-- <script src="https://use.fontawesome.com/releases/v5.15.1/js/all.js" crossorigin="anonymous"></script>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/fontawesome.min.css"> -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
-        <!-- Google fonts-->
-        <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet" type="text/css" />
-        <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css" />
-        <!-- Ekko Lightbox -->
-        <link rel="stylesheet" href="assets/plugins/ekko-lightbox/ekko-lightbox.css">
-        <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="css/styles.css" rel="stylesheet" />
-    </head>
-    <body id="page-top">
-        <!-- Navigation-->
-        <nav class="navbar navbar-expand-lg navbar-dark bg-info fixed-top" id="sideNav">
-            <a class="navbar-brand js-scroll-trigger" href="#page-top">
-                <span class="d-block d-lg-none">Joshua Wicaksono</span>
-                <span class="d-none d-lg-block"><img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="assets/img/profile.jpg" alt="" /></span>
-            </a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about">About</a></li>
-                    <!-- <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#education">Education</a></li> -->
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#skills">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#experience">Experience</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#portfolio">Portfolio</a></li>
-                </ul>
-            </div>
-        </nav>
-        <!-- Page Content-->
-        <div class="container-fluid p-0">
-            <!-- Home-->
-            <section class="home-section d-flex flex-row align-items-center pt-5" id="home" style="height: 100vh;">
-                <div class="home-content pl-5 pr-3">
-                    <h3>Hi! I am </h3>
-                    <h1>Joshua <span class="last-name">Wicaksono</span></h1>
-                    <h3 class="float-right">a Web Programmer based in Indonesia</h3>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Joshua Wicaksono — Web Developer</title>
+    <meta name="description"
+        content="Joshua Wicaksono, a self-taught web developer from Indonesia building websites, REST APIs and web apps with PHP, Laravel, Symfony, WordPress, Node.js and Vue since 2018." />
+    <meta name="author" content="Joshua Wicaksono" />
+
+    <!-- Open Graph (link previews on LinkedIn, WhatsApp, etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Joshua Wicaksono — Web Developer" />
+    <meta property="og:description"
+        content="Self-taught web developer from Indonesia. Turning coffee into code since 2018." />
+    <meta property="og:url" content="https://wijoc.github.io/" />
+    <meta property="og:image" content="https://wijoc.github.io/assets/img/about-main.jpg" />
+
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+
+    <!-- Font Awesome icons (free version)-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
+
+    <!-- Google fonts: Space Mono for headings/labels, DM Sans for reading text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="css/theme.css">
+
+    <style>
+        /* Avatar bobs gently on hover */
+        .avatar {
+            transition: transform .3s ease;
+        }
+
+        .avatar:hover {
+            transform: translateY(-6px);
+        }
+
+        /* About photo stack: JS rotates data-pos (front/left/right) in an endless loop */
+        .stack {
+            display: grid;
+        }
+
+        .stack-card {
+            grid-area: 1 / 1;
+            transition: transform .45s ease;
+        }
+
+        .stack-card[data-pos="front"] {
+            z-index: 3;
+            transform: rotate(-1deg);
+        }
+
+        .stack-card[data-pos="left"] {
+            z-index: 1;
+            transform: translate(-30%, .5rem) rotate(-9deg);
+            cursor: pointer;
+        }
+
+        .stack-card[data-pos="right"] {
+            z-index: 2;
+            transform: translate(30%, .5rem) rotate(9deg);
+            cursor: pointer;
+        }
+
+        .stack-card figcaption {
+            transition: opacity .3s ease;
+        }
+
+        .stack-card:not([data-pos="front"]) figcaption {
+            opacity: 0;
+        }
+
+        .stack:hover .stack-card[data-pos="front"] {
+            transform: rotate(0);
+        }
+
+        .stack:hover .stack-card[data-pos="left"] {
+            transform: translate(-40%, .5rem) rotate(-12deg);
+        }
+
+        .stack:hover .stack-card[data-pos="right"] {
+            transform: translate(40%, .5rem) rotate(12deg);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .stack-card {
+                transition: none;
+            }
+
+            .avatar:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-[#F5F3EB] text-[#252627] pb-24 sm:pb-0">
+
+    <!-- Floating nav: top center on larger screens, bottom dock on phones -->
+    <nav aria-label="Sections" class="fixed z-30 left-1/2 -translate-x-1/2 bottom-4 sm:bottom-auto sm:top-4
+                    flex items-center gap-1 p-1.5 rounded-full
+                    bg-[#F5F3EB]/75 backdrop-blur-md ring-1 ring-[#252627]/10 shadow-sm mono text-sm">
+        <a href="#homepage" class="hidden sm:flex items-center gap-2 ps-2 pe-3 font-bold" aria-label="Home">
+            <img src="assets/img/avatar.svg" alt="" class="w-7 h-7 pixelated">
+            Jo.
+        </a>
+        <a href="#homepage" class="nav-link sm:hidden px-4 py-2 rounded-full hover:text-[#D9512F] transition-colors"
+            aria-label="Home"><i class="fa-solid fa-house"></i></a>
+        <a href="#about" class="nav-link px-4 py-2 rounded-full hover:text-[#D9512F] transition-colors"
+            aria-label="About">
+            <i class="fa-solid fa-user sm:hidden"></i>
+            <span class="hidden sm:inline">About</span></a>
+        <a href="#skills" class="nav-link px-4 py-2 rounded-full hover:text-[#D9512F] transition-colors"
+            aria-label="What I do">
+            <i class="fa-solid fa-screwdriver-wrench sm:hidden"></i>
+            <span class="hidden sm:inline">Skills</span>
+        </a>
+        <a href="#projects" class="nav-link px-4 py-2 rounded-full hover:text-[#D9512F] transition-colors"
+            aria-label="Projects">
+            <i class="fa-solid fa-folder-open sm:hidden"></i>
+            <span class="hidden sm:inline">Projects</span>
+        </a>
+        <a href="#experience" class="nav-link px-4 py-2 rounded-full hover:text-[#D9512F] transition-colors"
+            aria-label="Experience">
+            <i class="fa-solid fa-briefcase sm:hidden"></i>
+            <span class="hidden sm:inline">Experience</span>
+        </a>
+        <a href="#contact" class="nav-link px-4 py-2 rounded-full hover:text-[#D9512F] transition-colors"
+            aria-label="Contact">
+            <i class="fa-solid fa-envelope sm:hidden"></i>
+            <span class="hidden sm:inline">Contact</span>
+        </a>
+    </nav>
+
+    <main>
+        <div class="flex flex-col gap-28 mb-16">
+
+            <!-- Hero: text left, avatar right (avatar on top on phones) -->
+            <section id="homepage" class="min-h-screen flex items-center px-6 py-24">
+                <div class="w-full max-w-5xl mx-auto grid md:grid-cols-5 gap-10 md:gap-6 items-center">
+                    <div class="md:col-span-3 order-2 md:order-1">
+                        <p
+                            class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-xs mono bg-white/70 ring-1 ring-[#252627]/10 rounded-2xl sm:rounded-full px-4 py-1.5 mb-6">
+                            <span class="w-2 h-2 rounded-full bg-green-500" aria-hidden="true"></span>
+                            <span>Backend Dev at MadeIndonesia</span>
+                            <span class="opacity-40 hidden sm:inline" aria-hidden="true">·</span>
+                            <span class="basis-full sm:basis-auto ps-4 sm:ps-0">Math student at Universitas
+                                Terbuka</span>
+                        </p>
+                        <h1 class="font-bold">Hi, I'm <span class="accent">Jo</span></h1>
+                        <p class="text-xl sm:text-2xl font-medium leading-snug">Your friendly neighborhood web
+                            developer. I spin webs and catch bugs.</p>
+                        <p class="opacity-80 max-w-xl mt-5">I'm a self-taught developer from Indonesia. I can work
+                            across the stack, but I'm happiest building the parts you don't see: APIs, databases, and
+                            the logic that keeps everything running. Turning coffee into code since late 2018.</p>
+                        <p class="mono text-sm opacity-60 max-w-xl">Also a self-proclaimed professional <abbr
+                                title="Indonesian slang for Facebook"
+                                class="no-underline cursor-help border-b border-dotted border-current">Fesbuk</abbr>
+                            scroller, Google keyword searcher and, nowadays, AI prompter.</p>
+                        <div class="mt-8 flex flex-wrap items-center gap-3">
+                            <a href="#projects"
+                                class="bg-[#F26649] px-6 py-3 text-white font-medium rounded-lg hover:bg-[#D9512F] transition-colors">
+                                View Projects
+                            </a>
+                            <a href="#contact"
+                                class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors">
+                                Let’s Talk
+                            </a>
+                            <div class="flex items-center gap-5 text-xl opacity-70 sm:ms-2">
+                                <a href="https://www.linkedin.com/in/joshuawicaksono/" target="_blank" rel="noopener"
+                                    aria-label="LinkedIn" title="LinkedIn" class="hover:text-[#D9512F]"><i
+                                        class="fa-brands fa-linkedin"></i></a>
+                                <a href="https://github.com/wijoc" target="_blank" rel="noopener" aria-label="GitHub"
+                                    title="GitHub" class="hover:text-[#D9512F]"><i class="fa-brands fa-github"></i></a>
+                                <a href="mailto:wicaksonojoshua@gmail.com" aria-label="Email" title="Email"
+                                    class="hover:text-[#D9512F]"><i class="fa-solid fa-envelope"></i></a>
+                                <a href="assets/CV_Joshua_Wicaksono_eng.pdf" target="_blank" rel="noopener"
+                                    class="mono text-sm hover:text-[#D9512F]"><i
+                                        class="fa-solid fa-download me-1"></i>CV</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2 order-1 md:order-2 flex justify-center md:justify-end">
+                        <div class="relative">
+                            <div class="absolute inset-4 rounded-full bg-[#F26649]/15" aria-hidden="true"></div>
+                            <!-- <img src="assets/img/avatar.svg" alt="Pixel-art avatar of Jo" class="avatar pixelated relative w-36 h-36 sm:w-48 sm:h-48 md:w-72 md:h-72"> -->
+                            <img src="assets/img/avatar-kart-smile.svg" alt="Pixel-art avatar of Jo"
+                                class="avatar pixelated relative w-36 h-36 sm:w-48 sm:h-48 md:w-72 md:h-72">
+                        </div>
+                    </div>
                 </div>
-                <img src="assets/img/cartoon-profile2.png" class="img-fluid mt-5 ml-5" style="max-height: 600px; width: auto; -webkit-transform: scaleX(-1); transform: scaleX(-1);" alt="">
             </section>
 
-            <!-- About-->
-            <section class="resume-section" id="about">
-                <div class="resume-section-content">
-                    <h5 class="section-subtitle text-white">About Me</h5>
-                    <h3 class="section-title text-white mb-3">LET ME INTRODUCE MYSELF</h3>
-                    <p class="lead">I am a web programmer based in Salatiga, Indonesia, with ±2 years experiences in web development.
-                      I have the ability in web developing such as PHP programming language, with CodeIgniter Framework, Javascript, JQuery library, AJAX, JSON, Web Services REST pattern, OAS3, JSON Web Token, Git dan Github, 
-                      and several other tools as supports related to this field.
+            <!-- About: the story + the real Jo. Tools live in "What I do" so nothing is listed twice -->
+            <section id="about" class="reveal flex flex-col items-center px-6">
+                <div class="w-full max-w-5xl">
+                    <h2 class="font-bold">About Me</h2>
+                    <div class="grid md:grid-cols-3 gap-8 md:gap-24 items-start mt-4">
+                        <div class="md:col-span-2 order-2 [&>p]:indent-8 [&>p]:mb-3">
+                            <p>I'm Joshua Wicaksono, but you can call me Jo. I'm a self-taught web developer from
+                                Indonesia who leans backend.
+                                <span class="opacity-70">I'm also a self-proclaimed professional <abbr
+                                        title="Indonesian slang for Facebook"
+                                        class="no-underline cursor-help border-b border-dotted border-current">Fesbuk</abbr>
+                                    scroller, Google keyword searcher
+                                    and, nowadays, AI prompter.</span>
+                            </p>
+                            <p>I started writing code for a living in 2018. Before that, I spent two years assembling
+                                phones on a factory line.
+                                Code turned out to have fewer screws.</p>
+                            <p>These days I'm a Backend Developer at MadeIndonesia. I build and document REST APIs, work
+                                with databases,
+                                and keep Laravel and WordPress apps running smoothly.</p>
+                            <p>I'm also back in school, studying for a Bachelor's in Mathematics at Universitas Terbuka.
+                                So far the proofs are harder to debug than the PHP.</p>
+                            <p>Off the clock you'll find me scrolling memes, experimenting with coffee recipes,
+                                or starting a side project I will <em>definitely</em> finish.</p>
+                        </div>
+                        <!-- Photo stack: click a side photo, use the arrows, swipe, or press ←/→. Loops forever. -->
+                        <div class="order-1 w-full max-w-[13.5rem] md:max-w-[15.25rem] mx-auto my-6 md:my-10">
+                            <div id="photo-stack" class="stack touch-pan-y" role="group" aria-roledescription="carousel"
+                                aria-label="Photos of Jo" tabindex="0">
+                                <figure
+                                    class="stack-card bg-white p-3 pb-4 rounded-sm shadow-md ring-1 ring-[#252627]/5"
+                                    data-pos="front">
+                                    <img src="assets/img/about-main.jpg"
+                                        alt="Jo posing between Sun Wukong and Zhu Bajie street performers under red lanterns"
+                                        width="611" height="640"
+                                        class="w-full aspect-[611/640] object-cover select-none" draggable="false"
+                                        loading="lazy">
+                                    <figcaption class="mono text-xs text-center opacity-70 mt-3">The real Jo, minus the
+                                        pixels.</figcaption>
+                                </figure>
+                                <figure
+                                    class="stack-card bg-white p-3 pb-4 rounded-sm shadow-md ring-1 ring-[#252627]/5"
+                                    data-pos="right">
+                                    <img src="assets/img/about-kart.jpg" alt="Jo driving a go-kart on a race track"
+                                        width="611" height="640"
+                                        class="w-full aspect-[611/640] object-cover select-none" draggable="false"
+                                        loading="lazy">
+                                    <figcaption class="mono text-xs text-center opacity-70 mt-3">Occasionally on a race
+                                        track.</figcaption>
+                                </figure>
+                                <figure
+                                    class="stack-card bg-white p-3 pb-4 rounded-sm shadow-md ring-1 ring-[#252627]/5"
+                                    data-pos="left">
+                                    <img src="assets/img/about-smile.jpg" alt="Jo smiling in a batik shirt" width="611"
+                                        height="640" class="w-full aspect-[611/640] object-cover select-none"
+                                        draggable="false" loading="lazy">
+                                    <figcaption class="mono text-xs text-center opacity-70 mt-3">Same Jo, better
+                                        lighting.</figcaption>
+                                </figure>
+                            </div>
+                            <div class="flex items-center justify-center gap-4 mt-6">
+                                <button type="button" data-stack="prev" aria-label="Previous photo"
+                                    class="w-9 h-9 grid place-items-center rounded-full bg-[#252627]/5 hover:bg-[#F26649]/15 hover:text-[#D9512F] transition-colors"><i
+                                        class="fa-solid fa-chevron-left text-sm"></i></button>
+                                <span id="photo-count" class="mono text-xs opacity-60" aria-live="polite">1 / 3</span>
+                                <button type="button" data-stack="next" aria-label="Next photo"
+                                    class="w-9 h-9 grid place-items-center rounded-full bg-[#252627]/5 hover:bg-[#F26649]/15 hover:text-[#D9512F] transition-colors"><i
+                                        class="fa-solid fa-chevron-right text-sm"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- What I do: services + the tools used for each -->
+            <section id="skills" class="reveal flex flex-col items-center px-6">
+                <div class="w-full max-w-5xl">
+                    <h2 class="font-bold">What I Do</h2>
+                    <p class="opacity-70">The kind of work I take on, and the tools I reach for to do it.</p>
+                    <div class="grid md:grid-cols-2 gap-6 mt-8">
+                        <article class="bg-white rounded-xl ring-1 ring-[#252627]/5 p-6 flex flex-col">
+                            <span
+                                class="w-10 h-10 grid place-items-center rounded-lg bg-[#F26649]/10 text-[#D9512F] mb-4"
+                                aria-hidden="true"><i class="fa-solid fa-server"></i></span>
+                            <h3 class="font-bold text-lg mb-1">Backend &amp; APIs</h3>
+                            <p class="text-sm opacity-80 flex-1">The part you don't see: REST APIs, business logic, and
+                                the databases behind them.</p>
+                            <ul class="flex flex-wrap gap-1.5 text-sm mt-3">
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">PHP</li>
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">Laravel</li>
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">Symfony</li>
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">Node.js</li>
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Express.js<span
+                                        class="sr-only"> (learning)</span></li>
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">Python</li>
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">FastAPI<span
+                                        class="sr-only"> (learning)</span></li>
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">MySQL</li>
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">PostgreSQL</li>
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">MongoDB</li>
+                            </ul>
+                            <p class="text-xs opacity-60 mt-2 mb-0">MongoDB was a brief adventure.</p>
+                        </article>
+                        <article class="bg-white rounded-xl ring-1 ring-[#252627]/5 p-6 flex flex-col">
+                            <span
+                                class="w-10 h-10 grid place-items-center rounded-lg bg-[#F26649]/10 text-[#D9512F] mb-4"
+                                aria-hidden="true"><i class="fa-brands fa-wordpress"></i></span>
+                            <h3 class="font-bold text-lg mb-1">WordPress &amp; Websites</h3>
+                            <p class="text-sm opacity-80 flex-1">Company sites, custom features and third-party API
+                                integrations, with a Vue front end when the project needs one.</p>
+                            <ul class="flex flex-wrap gap-1.5 text-sm mt-3">
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">WordPress</li>
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">JavaScript</li>
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">Vue.js</li>
+                            </ul>
+                        </article>
+                        <article class="bg-white rounded-xl ring-1 ring-[#252627]/5 p-6 flex flex-col">
+                            <span
+                                class="w-10 h-10 grid place-items-center rounded-lg bg-[#F26649]/10 text-[#D9512F] mb-4"
+                                aria-hidden="true"><i class="fa-solid fa-file-code"></i></span>
+                            <h3 class="font-bold text-lg mb-1">API Design &amp; Docs</h3>
+                            <p class="text-sm opacity-80 flex-1">Clear specs and docs, so the next developer (usually
+                                future me) isn't left guessing. I co-started the documentation practice at my current
+                                job.</p>
+                            <ul class="flex flex-wrap gap-1.5 text-sm mt-3">
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">OpenAPI 3</li>
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">Postman</li>
+                            </ul>
+                        </article>
+                        <article class="bg-white rounded-xl ring-1 ring-[#252627]/5 p-6 flex flex-col">
+                            <span
+                                class="w-10 h-10 grid place-items-center rounded-lg bg-[#F26649]/10 text-[#D9512F] mb-4"
+                                aria-hidden="true"><i class="fa-solid fa-rocket"></i></span>
+                            <h3 class="font-bold text-lg mb-1">Shipping It</h3>
+                            <p class="text-sm opacity-80 flex-1">Git every day. Docker and GitHub Actions CI/CD on a few
+                                deployments so far, and still getting comfortable.</p>
+                            <ul class="flex flex-wrap gap-1.5 text-sm mt-3">
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">Git</li>
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">GitHub</li>
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">Docker</li>
+                                <li class="bg-[#252627]/5 px-2.5 py-0.5 rounded-full">GitHub Actions</li>
+                            </ul>
+                        </article>
+                    </div>
+                    <p class="flex items-center gap-2 text-xs opacity-70 mt-5">
+                        <span class="w-3 h-3 rounded-full bg-[#F26649]/30 shrink-0" aria-hidden="true"></span>
+                        Still learning, with one project running so far.
                     </p>
-                    <p class="lead mb-4">
-                      I am looking for a role where I could contribute to the best of my ability while helping me grow and learn from an experienced team.
+                </div>
+            </section>
+
+            <!-- Projects: one featured, the rest in a row. Whole card is clickable. -->
+            <section id="projects" class="reveal flex flex-col items-center px-6">
+                <div class="w-full max-w-5xl">
+                    <h2 class="font-bold">Projects</h2>
+                    <p class="opacity-70">A few things I've built, from government licensing systems to a point-of-sale
+                        app with its own REST API.</p>
+
+                    <!-- TODO Hydro Sim: add screenshot and the three URLs -->
+                    <article
+                        class="group relative bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-[#D9512F] transition duration-300 grid md:grid-cols-5 mt-8">
+                        <div
+                            class="md:col-span-3 md:order-2 aspect-video md:aspect-auto bg-[#F26649]/10 text-[#F26649] flex items-center justify-center text-6xl">
+                            <i class="fa-solid fa-water" aria-hidden="true"></i>
+                        </div>
+                        <div class="md:col-span-2 md:order-1 p-6 md:p-8 flex flex-col gap-3">
+                            <p class="mono text-xs uppercase text-[#B8432A] mb-0">Learning project · Frontend + Backend</p>
+                            <h3 class="font-bold mb-0">Hydro Sim</h3>
+                            <p class="text-sm opacity-80 flex-1">Hydrology simulation web app. I built it to learn
+                                Python and FastAPI on the backend, and to move from Vue 2 to Vue 3 on the front end,
+                                with Pinia handling state and caching.</p>
+                            <ul class="flex flex-wrap gap-2 text-xs mono">
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Python 3</li>
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">FastAPI</li>
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">PostgreSQL</li>
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Vue 3</li>
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">TypeScript</li>
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Pinia</li>
+                            </ul>
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2 text-sm font-medium">
+                                <a href="#" target="_blank" rel="noopener"
+                                    class="after:absolute after:inset-0 focus:outline-none text-[#D9512F] group-hover:underline">See
+                                    details →</a>
+                                <a href="https://github.com/wijoc/persl-hydro-sim-be" target="_blank" rel="noopener"
+                                    class="relative z-10 opacity-70 hover:opacity-100 hover:text-[#D9512F]"><i
+                                        class="fa-brands fa-github me-1"></i>API Repo</a>
+                                <a href="https://github.com/wijoc/persl-hydro-sim-fe" target="_blank" rel="noopener"
+                                    class="relative z-10 opacity-70 hover:opacity-100 hover:text-[#D9512F]"><i
+                                        class="fa-brands fa-github me-1"></i>Client-Side repo</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <article
+                            class="group relative bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-[#D9512F] transition duration-300 flex flex-col">
+                            <div class="overflow-hidden"><img src="assets/img/portfolio/pos-1.png"
+                                    alt="Point of sales web app"
+                                    class="w-full h-full aspect-video object-cover object-top group-hover:scale-[1.03] transition duration-500"
+                                    loading="lazy"></div>
+                            <div class="p-5 flex flex-col gap-2 flex-1">
+                                <p class="mono text-xs uppercase opacity-60 mb-0">Web app + REST API</p>
+                                <h3 class="font-bold text-lg mb-0">Point of Sales</h3>
+                                <p class="text-sm opacity-80 flex-1">Handles sales, stock, contacts and installment
+                                    records, backed by a REST API documented with OpenAPI.</p>
+                                <ul class="flex flex-wrap gap-2 text-xs mono">
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">PHP 8</li>
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">CodeIgniter 3
+                                    </li>
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">REST API</li>
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">jQuery</li>
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">MySQL</li>
+                                </ul>
+                                <div class="flex flex-wrap items-center gap-4 mt-2 text-sm font-medium">
+                                    <a href="detail_pos.html"
+                                        class="after:absolute after:inset-0 focus:outline-none text-[#D9512F] group-hover:underline">See
+                                        details →</a>
+                                    <a href="assets/api_documentation.yaml" target="_blank" rel="noopener"
+                                        class="relative z-10 opacity-70 hover:opacity-100 hover:text-[#D9512F]"><i
+                                            class="fa-solid fa-file-code me-1"></i>OpenAPI spec</a>
+                                </div>
+                            </div>
+                        </article>
+                        <article
+                            class="group relative bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-[#D9512F] transition duration-300 flex flex-col">
+                            <div class="overflow-hidden"><img src="assets/img/portfolio/a_1.png"
+                                    alt="Mining operation license tracking system"
+                                    class="w-full h-full aspect-video object-cover object-top group-hover:scale-[1.03] transition duration-500"
+                                    loading="lazy"></div>
+                            <div class="p-5 flex flex-col gap-2 flex-1">
+                                <p class="mono text-xs uppercase opacity-60 mb-0">Government system</p>
+                                <h3 class="font-bold text-lg mb-0">Mining License Tracking</h3>
+                                <p class="text-sm opacity-80 flex-1">Lets the Central Java Energy and Mineral Resources
+                                    Office track every step of a mining license approval.</p>
+                                <ul class="flex flex-wrap gap-2 text-xs mono">
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">PHP 5.6</li>
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">MySQL</li>
+                                </ul>
+                                <a href="detail_et.html"
+                                    class="after:absolute after:inset-0 focus:outline-none mt-2 self-start text-sm font-medium text-[#D9512F] group-hover:underline">See
+                                    details →</a>
+                            </div>
+                        </article>
+                        <article
+                            class="group relative bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-[#D9512F] transition duration-300 flex flex-col">
+                            <div class="overflow-hidden"><img src="assets/img/portfolio/ga-1.png"
+                                    alt="Effective discharge processing app"
+                                    class="w-full h-full aspect-video object-cover object-top group-hover:scale-[1.03] transition duration-500"
+                                    loading="lazy"></div>
+                            <div class="p-5 flex flex-col gap-2 flex-1">
+                                <p class="mono text-xs uppercase opacity-60 mb-0">Calculation tool</p>
+                                <h3 class="font-bold text-lg mb-0">Effective Discharge Processing</h3>
+                                <p class="text-sm opacity-80 flex-1">Calculates evapotranspiration and effective
+                                    discharge with several methods, all in one web app instead of a pile of
+                                    spreadsheets.</p>
+                                <ul class="flex flex-wrap gap-2 text-xs mono">
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">PHP</li>
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">CodeIgniter 3
+                                    </li>
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">MySQL</li>
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Bootstrap 4
+                                    </li>
+                                </ul>
+                                <a href="detail_ga.html"
+                                    class="after:absolute after:inset-0 focus:outline-none mt-2 self-start text-sm font-medium text-[#D9512F] group-hover:underline">See
+                                    details →</a>
+                            </div>
+                        </article>
+                        <article
+                            class="group relative bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-[#D9512F] transition duration-300 flex flex-col">
+                            <div class="overflow-hidden"><img src="assets/img/portfolio/unico-1.png"
+                                    alt="Unicoland company website"
+                                    class="w-full h-full aspect-video object-cover object-top group-hover:scale-[1.03] transition duration-500"
+                                    loading="lazy"></div>
+                            <div class="p-5 flex flex-col gap-2 flex-1">
+                                <p class="mono text-xs uppercase opacity-60 mb-0">Company website</p>
+                                <h3 class="font-bold text-lg mb-0">Unicoland</h3>
+                                <p class="text-sm opacity-80 flex-1">Static company profile website for Unicoland.</p>
+                                <ul class="flex flex-wrap gap-2 text-xs mono">
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Bootstrap 5
+                                    </li>
+                                </ul>
+                                <a href="http://unicoland.epizy.com" target="_blank" rel="noopener"
+                                    class="after:absolute after:inset-0 focus:outline-none mt-2 self-start text-sm font-medium text-[#D9512F] group-hover:underline">Live
+                                    demo<i class="fa-solid fa-arrow-up-right-from-square text-xs ms-1"></i></a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <h3 class="font-bold mt-16">Packages &amp; Tools</h3>
+                    <p class="opacity-70">Composer packages I built at MadeIndonesia to bring Laravel-style tooling to
+                        procedural PHP and WordPress projects.</p>
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <article class="bg-white rounded-xl ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300 p-6 flex flex-col gap-3">
+                            <div class="flex items-center justify-between gap-3">
+                                <h4 class="mono font-bold text-lg"><i class="fa-solid fa-check-double text-[#F26649] me-2" aria-hidden="true"></i>Validify-MI</h4>
+                            </div>
+                            <p class="text-sm opacity-80 flex-1">Standalone PHP validation that works in procedural PHP and WordPress: a set of ready-made validation rules, plus data sanitization for WordPress projects. Heavily influenced by Laravel validation and rakit/validation.</p>
+                            <ul class="flex flex-wrap gap-2 text-xs mono">
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">PHP</li>
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">WordPress</li>
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Validation</li>
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Sanitization</li>
+                            </ul>
+                            <div class="flex items-center gap-2 bg-[#252627] text-[#F5F3EB] rounded-lg ps-4 pe-1.5 py-1.5 mono text-xs">
+                                <code class="flex-1 overflow-x-auto whitespace-nowrap"><span class="opacity-50 select-none">$ </span>composer require wijoc/validify-mi</code>
+                                <button type="button" data-copy="composer require wijoc/validify-mi"
+                                    class="shrink-0 px-2.5 py-1.5 rounded-md hover:bg-white/10 transition-colors"
+                                    aria-label="Copy install command for Validify-MI"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-4 text-sm font-medium">
+                                <a href="https://github.com/wijoc/validify-mi" target="_blank" rel="noopener"
+                                    class="text-[#D9512F] hover:underline"><i class="fa-brands fa-github me-1"></i>GitHub</a>
+                                <a href="https://packagist.org/packages/wijoc/validify-mi" target="_blank" rel="noopener"
+                                    class="opacity-70 hover:opacity-100 hover:text-[#D9512F]"><i class="fa-solid fa-box me-1"></i>Packagist</a>
+                            </div>
+                        </article>
+                        <article class="bg-white rounded-xl ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300 p-6 flex flex-col gap-3">
+                            <div class="flex items-center justify-between gap-3">
+                                <h4 class="mono font-bold text-lg"><i class="fa-solid fa-database text-[#F26649] me-2" aria-hidden="true"></i>MI-grator</h4>
+                                <span class="mono text-xs uppercase bg-[#252627]/5 px-2.5 py-0.5 rounded-full">Beta</span>
+                            </div>
+                            <p class="text-sm opacity-80 flex-1">Database migrations for procedural PHP and WordPress projects. Heavily influenced by Laravel and Symfony migrations, and inspired by CakePHP Phinx.</p>
+                            <ul class="flex flex-wrap gap-2 text-xs mono">
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">PHP</li>
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">WordPress</li>
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Database migration</li>
+                            </ul>
+                            <div class="flex items-center gap-2 bg-[#252627] text-[#F5F3EB] rounded-lg ps-4 pe-1.5 py-1.5 mono text-xs">
+                                <code class="flex-1 overflow-x-auto whitespace-nowrap"><span class="opacity-50 select-none">$ </span>composer require wijoc/mi-grator</code>
+                                <button type="button" data-copy="composer require wijoc/mi-grator"
+                                    class="shrink-0 px-2.5 py-1.5 rounded-md hover:bg-white/10 transition-colors"
+                                    aria-label="Copy install command for MI-grator"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-4 text-sm font-medium">
+                                <a href="https://github.com/wijoc/mi-grator" target="_blank" rel="noopener"
+                                    class="text-[#D9512F] hover:underline"><i class="fa-brands fa-github me-1"></i>GitHub</a>
+                                <a href="https://packagist.org/packages/wijoc/mi-grator" target="_blank" rel="noopener"
+                                    class="opacity-70 hover:opacity-100 hover:text-[#D9512F]"><i class="fa-solid fa-box me-1"></i>Packagist</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <p class="mt-8 text-sm opacity-80">More experiments and side projects live on
+                        <a href="https://github.com/wijoc" target="_blank" rel="noopener"
+                            class="text-[#D9512F] font-medium hover:underline">GitHub <i
+                                class="fa-brands fa-github"></i></a>.
                     </p>
+                </div>
+            </section>
 
-                    <h3 class="section-title text-white">Graduated from</h3>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-4">
-                        <div class="pl-3 flex-grow-1">
-                            <h5 class="text-white">Telekomunikasi Tunas Harapan Vocational Highschool</h5>
-                            <div>majoring in <b>Software Engineering</b>, graduated in 2016</div>
-                        </div>
-                        <div class="pl-3 flex-shrink-0"><span class="font-weight-bold text-danger">2013 - 2016</span></div>
+            <!-- Experience -->
+            <section id="experience" class="reveal flex flex-col items-center px-6">
+                <div class="w-full max-w-5xl flex flex-col gap-16 [&>div]:max-w-3xl">
+                    <div>
+                        <h2 class="font-bold">Experience</h2>
+                        <p class="opacity-80">From a factory line to backend development. The short version is below;
+                            the long one is in my
+                            <a href="assets/CV_Joshua_Wicaksono_eng.pdf" target="_blank" rel="noopener"
+                                class="text-[#D9512F] font-medium hover:underline">CV</a>
+                            and on <a href="https://www.linkedin.com/in/joshuawicaksono/" target="_blank" rel="noopener"
+                                class="text-[#D9512F] font-medium hover:underline">LinkedIn</a>.
+                        </p>
+                        <ol class="flex flex-col gap-10 mt-6 ms-1.5 border-s border-[#252627]/15">
+                            <li class="relative ps-7">
+                                <span
+                                    class="absolute -start-[0.4rem] top-2 w-3 h-3 rounded-full bg-[#F26649] ring-4 ring-[#F5F3EB]"
+                                    aria-hidden="true"></span>
+                                <p class="font-bold mb-0">Backend Developer <span class="font-normal opacity-70">at PT
+                                        PMA MadeIndonesia</span></p>
+                                <p class="text-xs mono opacity-60">June 2023 – Present</p>
+                                <ul class="list-disc ps-5 text-sm opacity-90 flex flex-col gap-1">
+                                    <li>Built websites and REST APIs on WordPress, and integrated multiple third-party
+                                        APIs into existing WordPress sites.</li>
+                                    <li>Co-initiated (one of three) documentation practices across every stage of the
+                                        SDLC.</li>
+                                    <li>Sole author of a validation and sanitization SDK based on Laravel /
+                                        Rakit-Validation, compatible with WordPress sanitization standards.</li>
+                                </ul>
+                                <ul class="flex flex-wrap gap-2 text-xs mono mt-3">
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">PHP</li>
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">JavaScript
+                                    </li>
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">WordPress</li>
+                                </ul>
+                            </li>
+                            <li class="relative ps-7">
+                                <span
+                                    class="absolute -start-[0.4rem] top-2 w-3 h-3 rounded-full bg-[#F26649] ring-4 ring-[#F5F3EB]"
+                                    aria-hidden="true"></span>
+                                <p class="font-bold mb-0">Web Developer <span class="font-normal opacity-70">at PT
+                                        Callvinz Mototech</span></p>
+                                <p class="text-xs mono opacity-60">March 2022 – June 2022</p>
+                                <ul class="list-disc ps-5 text-sm opacity-90 flex flex-col gap-1">
+                                    <li>Built the front-end for Callvinz Mototech (Callistech)'s internal program with
+                                        Vue 2, Vuex and Vue Router.</li>
+                                    <li>Integrated the front-end with a microservices back-end written in PHP 7 with
+                                        Lumen.</li>
+                                </ul>
+                                <ul class="flex flex-wrap gap-2 text-xs mono mt-3">
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Vue 2</li>
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">PHP 7</li>
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Lumen</li>
+                                </ul>
+                            </li>
+                            <li class="relative ps-7">
+                                <span
+                                    class="absolute -start-[0.4rem] top-2 w-3 h-3 rounded-full bg-[#F26649] ring-4 ring-[#F5F3EB]"
+                                    aria-hidden="true"></span>
+                                <p class="font-bold mb-0">Freelance PHP Web Developer</p>
+                                <p class="text-xs mono opacity-60">April 2019 – November 2021</p>
+                                <ul class="list-disc ps-5 text-sm opacity-90 flex flex-col gap-1">
+                                    <li>Built client websites end to end, from flowcharts through development, based on
+                                        each client's needs.</li>
+                                </ul>
+                            </li>
+                            <li class="relative ps-7">
+                                <span
+                                    class="absolute -start-[0.4rem] top-2 w-3 h-3 rounded-full bg-[#F26649] ring-4 ring-[#F5F3EB]"
+                                    aria-hidden="true"></span>
+                                <p class="font-bold mb-0">Freelance Web Programmer <span
+                                        class="font-normal opacity-70">at CV Katalis Indonesia</span></p>
+                                <p class="text-xs mono opacity-60">August 2019 – February 2020</p>
+                                <ul class="list-disc ps-5 text-sm opacity-90 flex flex-col gap-1">
+                                    <li>Added features to and adjusted the SIAP Jateng and E-Tracking Izin apps.</li>
+                                    <li>Integrated the two apps through their existing REST APIs.</li>
+                                </ul>
+                                <ul class="flex flex-wrap gap-2 text-xs mono mt-3">
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">PHP 5.6</li>
+                                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">JavaScript
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="relative ps-7">
+                                <span
+                                    class="absolute -start-[0.4rem] top-2 w-3 h-3 rounded-full bg-[#F26649] ring-4 ring-[#F5F3EB]"
+                                    aria-hidden="true"></span>
+                                <p class="font-bold mb-0">Junior Programmer <span class="font-normal opacity-70">at CV
+                                        Katalis Indonesia</span></p>
+                                <p class="text-xs mono opacity-60">October 2018 – March 2019</p>
+                                <ul class="list-disc ps-5 text-sm opacity-90 flex flex-col gap-1">
+                                    <li>Built websites from flowchart to deployment based on client needs, and wrote
+                                        user tutorials.</li>
+                                    <li>Projects: Point of Sales; E-SPT App for the Environment and Forestry Office of
+                                        Central Java Province; E-Tracking Izin App for the Energy and Mineral Resources
+                                        Office of Central Java Province; Magelang District Government Dashboard.</li>
+                                </ul>
+                            </li>
+                            <li class="relative ps-7">
+                                <span
+                                    class="absolute -start-[0.4rem] top-2 w-3 h-3 rounded-full bg-[#252627]/30 ring-4 ring-[#F5F3EB]"
+                                    aria-hidden="true"></span>
+                                <p class="font-bold mb-0">Production Operator <span class="font-normal opacity-70">at PT
+                                        Evercoss Technology Indonesia</span></p>
+                                <p class="text-xs mono opacity-60">September 2016 – September 2018</p>
+                                <p class="text-sm opacity-90">Mobile phone assembly and packaging, before I started
+                                    writing code for a living.</p>
+                            </li>
+                        </ol>
                     </div>
 
-                    <div class="row">
-                        <div class="col-12 col-md-8"> 
-                            <h3 class="section-title text-white mb-3">Contact</h3>
-                            <div class="row m-auto">
-                              <div class="col-12 contact-box mb-3 py-1 d-flex flex-row">
-                                <i class="fa-solid fa-envelope"></i>
-                                <span class="px-3 py-2">
-                                  <h6 class="text-white">E-Mail</h6>
-                                  <a>wicaksonojoshua@gmail.com</a>
-                                </span>
-                              </div>
-                              <div class="col-12 contact-box mb-3 py-1 d-flex flex-row">
-                                <i class="fa-solid fa-square-phone"></i>
-                                <span class="px-3 py-2">
-                                  <h6 class="text-white">Phone (Telegram / Whatsapp)</h6>
-                                  <a>+62 822 4283 4293</a>
-                                </span>
-                              </div>
-                            </div> 
-                        </div>
-                        <div class="col-12 col-md-4 text-center">
-                            <h3 class="section-title text-white mb-3">LET's Connect</h3>
-                            <div class="row">
-                                <div class="col-6 socmed-box">
-                                    <a href="" class="border border-secondary">
-                                        <i class="fa-brands fa-linkedin"></i>
-                                    </a>
-                                </div>
-                                <div class="col-6 socmed-box">
-                                    <a href="" class="border border-secondary">
-                                        <i class="fa-brands fa-github"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+                    <div>
+                        <h3 class="font-bold">Education</h3>
+                        <p class="mb-0"><span class="font-bold">Bachelor of Mathematics (S1)</span> <span
+                                class="text-xs mono opacity-60">— in progress</span></p>
+                        <p class="text-sm opacity-80">Universitas Terbuka</p>
+                        <p class="mb-0 mt-4"><span class="font-bold">Software Engineering</span> <span
+                                class="text-xs mono opacity-60">— 2016</span></p>
+                        <p class="text-sm opacity-80">Telekomunikasi Tunas Harapan Vocational High School (SMK)</p>
                     </div>
                 </div>
             </section>
-            <hr class="m-0" />
 
-            <!-- Education-->
-            <!-- <section class="resume-section" id="education">
-                <div class="resume-section-content">
-                    <h2 class="mb-5">Education</h2>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Telekomunikasi Tunas Harapan Vocational Highschool</h3>
-                            <div class="subheading mb-3">Software Engineering</div>
-                        </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2013 - 2016</span></div>
+            <!-- Contact -->
+            <section id="contact" class="reveal flex flex-col items-center px-6">
+                <div class="w-full max-w-3xl text-center">
+                    <h2 class="font-bold">Let’s Talk</h2>
+                    <p class="opacity-80">Got a project, a job opening, or just want to say hi? My inbox is open.</p>
+                    <div class="mt-8 flex flex-wrap justify-center gap-3">
+                        <a href="mailto:wicaksonojoshua@gmail.com"
+                            class="bg-[#F26649] px-6 py-3 text-white font-medium rounded-lg hover:bg-[#D9512F] transition-colors">
+                            <i class="fa-solid fa-envelope me-2"></i>Email me
+                        </a>
+                        <a href="https://wa.me/6282242834293" target="_blank" rel="noopener"
+                            class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors">
+                            <i class="fa-brands fa-whatsapp me-2"></i>WhatsApp
+                        </a>
+                        <a href="https://www.linkedin.com/in/joshuawicaksono/" target="_blank" rel="noopener"
+                            class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors">
+                            <i class="fa-brands fa-linkedin me-2"></i>LinkedIn
+                        </a>
+                        <a href="assets/CV_Joshua_Wicaksono_eng.pdf" target="_blank" rel="noopener"
+                            class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors">
+                            <i class="fa-solid fa-download me-2"></i>Download CV
+                        </a>
                     </div>
                 </div>
             </section>
-            <hr class="m-0" /> -->
-
-            <!-- Skills-->
-            <section class="resume-section" id="skills">
-                <div class="resume-section-content">
-                    <h5 class="section-subtitle">SKILLS</h5>
-                    <h3 class="section-title mb-4">HERE ARE MY KEY SKILLS</h3>
-                    <div class="row">
-                      <div class="col-12 col-md-3 mt-5 mb-3">
-                        <div class="card h-100 p-2 card-skill cs-primary">
-                          <div class="row justify-content-center">
-                            <div class="hexagon-box hb-primary">
-                              <h3 class="text-center">
-                                <i class="fa-brands fa-php text-white skill-icon-sm"></i>
-                              </h3>
-                            </div>
-                          </div>
-                          <h2 class="text-center">PHP</h2>
-                          <div class="h-100 d-flex align-items-right">
-                            <p>Able to use PHP as a programming language, 
-                              either native / procedural or using the Codeigniter 3 framework</p>
-                          </div>
-                        </div>
-                      </div>
-            
-                      <div class="col-12 col-md-3 mt-5 mb-3">
-                        <div class="card h-100 p-2 card-skill cs-warning">
-                          <div class="row justify-content-center">
-                            <div class="hexagon-box hb-warning text-white">
-                              <i class="fa-brands fa-square-js skill-icon-lg"></i>
-                            </div>
-                          </div>
-                          <h2 class="text-center">Javascript</h2>
-                          <div class="h-100 d-flex align-items-right">
-                            <p>Able to use Javascript for web development using vanilla javascript and/or using library JQuery.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-            
-                      <div class="col-12 col-md-3 mt-5 mb-3">
-                        <div class="card h-100 p-2 card-skill cs-success">
-                          <div class="row justify-content-center">
-                            <div class="hexagon-box hb-success text-white">
-                              <i class="fa-solid fa-database skill-icon"></i>
-                            </div>
-                          </div>
-                          <h2 class="text-center">RDBMS</h2>
-                          <div class="h-100 d-flex align-items-right">
-                            <p>
-                              Have experience using MySQL and PostgreSQL as relational database management system.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-            
-                      <div class="col-12 col-md-3 mt-5 mb-3">
-                        <div class="card h-100 p-2 card-skill cs-info">
-                          <div class="row justify-content-center">
-                            <div class="hexagon-box hb-info">
-                              <i class="fa-solid fa-code skill-icon"></i>
-                            </div>
-                          </div>
-                          <h3 class="text-center">Web Services</h3>
-                          <div class="h-100 d-flex align-items-right">
-                            <p>Create web services with REST architectural style, authentication using JWT and documentation using OpenAPI.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                </div>
-            </section>
-            <hr class="m-0" />
-
-            <!-- Experience-->
-            <section class="resume-section" id="experience">
-                <div class="resume-section-content">
-                    <h5 class="section-subtitle">Journey</h5>
-                    <h3 class="section-title mb-3">Work Experience</h3>
-                    <div class="row">
-                      <ul class="timeline">
-                        <li>
-                          <div class="timeline-badge info">
-                            <span class="small fw-bold">22</span>
-                          </div>
-                          <div class="timeline-panel">
-                            <div class="timeline-heading row">
-                              <div class="timeline-title col-sm-12 col-md">
-                                <h5>Web Programmer</h5>
-                                <h6>PT Callvinz Mototech (Callistech)</h6>
-                              </div>
-                              <p class="small text-right text-danger col-sm-12 col-md">March 2022 - June 2022</p>
-                            </div>
-                            <div class="timeline-body border-top pt-1">
-                              <p>Responsible of creating Web Interface for Callvinz Mototech
-                                (Callistech)'s internal program, using VueJs 2 with vuex, vue-router, and
-                                  couple more plugins. And integrating Front-end to Microservices Back-end 
-                                using PHP 7 with Lumen Framework</p>
-                            </div>
-                          </div>
-                        </li>
-                        <li>
-                          <div class="timeline-badge info">
-                            <span class="small fw-bold">21</span>
-                          </div>
-                          <div class="timeline-panel">
-                            <div class="timeline-heading row">
-                              <div class="timeline-title col-sm-12 col-md">
-                                <h5>Freelance</h5>
-                                <h6>at Unicoland.com</h6>
-                              </div>
-                              <p class="small text-right text-danger col-sm-12 col-md">September 2021 - October 2021</p>
-                            </div>
-                            <div class="timeline-body border-top pt-1">
-                              <p>- Create and deploy Web base company profile for Unicoland.com.</p>
-                              <p>- Create October 2021 product catalog for Unicoland.com</p>
-                            </div>
-                          </div>
-                        </li>
-                        <li>
-                          <div class="timeline-panel">
-                            <div class="timeline-heading row">
-                              <div class="timeline-title col-sm-12 col-md">
-                                <h5>Freelance Programmer</h5>
-                                <h6>at CV Katalis Indonesia</h6>
-                              </div>
-                              <p class="small text-right text-danger col-sm-12 col-md">January 2021 - February 2021</p>
-                            </div>
-                            <div class="timeline-body border-top pt-1">
-                              <p>- Migrate to new hosting server and create database using mysql depends on lazetta.id necessity. </p>
-                              <p>- Create website (Fullstack) for Rembang Micro, Small and Medium Enterprises (MSME) Expo, using PHP 7.4 with CI 3 Framework and MySQL.</p>
-                            </div>
-                          </div>
-                        </li>
-                        <li>
-                          <div class="timeline-badge info">
-                            <span class="small fw-bold">20</span>
-                          </div>
-                          <div class="timeline-panel">
-                            <div class="timeline-heading row">
-                              <div class="timeline-title col-sm-12 col-md">
-                                <h5>Freelance</h5>
-                                <h6>Effective Discharge Reliability Data processing App</h6>
-                              </div>
-                              <p class="small text-right text-danger col-sm-12 col-md">May 2020 - July 2020</p>
-                            </div>
-                            <div class="timeline-body border-top pt-1">
-                              <p>Building an evapotranspiration and effective discharge processing applications using PENMAN Mod, FJ MOCK, and NRECA as calculation method.</p>
-                            </div>
-                          </div>
-                        </li>
-                        <li>
-                          <div class="timeline-badge info">
-                            <span class="small fw-bold">19</span>
-                          </div>
-                          <div class="timeline-panel">
-                            <div class="timeline-heading row">
-                              <div class="timeline-title col-sm-12 col-md">
-                                <h5>Freelance Web Developer</h5>
-                                <h6>at CV Katalis Indonesia</h6>
-                              </div>
-                              <p class="small text-right text-danger col-sm-12 col-md">August 2019 - February 2020</p>
-                            </div>
-                            <div class="timeline-body border-top pt-1">
-                              <p>Working as freelance programmer for CV. Katalis Indonesia. 
-                                Responsible for adjustment, features addition, and integration between SIAP Jateng Apps 
-                                and E-Tracking using availabe restAPI. Using php 5.6 and javascript as programming language</p>
-                            </div>
-                          </div>
-                        </li>
-                        <li>
-                          <div class="timeline-panel">
-                            <div class="timeline-heading row">
-                              <div class="timeline-title col-sm-12 col-md">
-                                <h5>Freelance</h5>
-                                <h6>DanaBOS Application</h6>
-                              </div>
-                              <p class="small text-right text-danger col-sm-12 col-md">October 2019 - December 2019</p>
-                            </div>
-                            <div class="timeline-body border-top pt-1">
-                              <p>- Do manual test using dummy data, and feature addition on (university) student demand.</p>
-                              <p>- Assist (university)` student in the process of debuging and writing code using php 7 with the CI3 framework.</p>
-                            </div>
-                          </div>
-                        </li>
-                        <li>
-                          <div class="timeline-panel">
-                            <div class="timeline-heading row">
-                              <div class="timeline-title col-sm-12 col-md">
-                                <h5>Junior Web Programmer</h5>
-                                <h6>at CV Katalis Indonesia</h6>
-                              </div>
-                              <p class="small text-right text-danger col-sm-12 col-md">January 2018 - March 2019</p>
-                            </div>
-                            <div class="timeline-body border-top pt-1">
-                              <p>Responsible for building a website from create flowchart to development proses depends on clients necessity. Projects tat have been done :</p>
-                              <p>a. Point of Sales</p>
-                              <p>b. E-SPT App for Environments and Forestry of Cetral Java Province Office </p>
-                              <p>c. E-Tracking Izin App for Energy and Mineral Resources of Cetral Java Province Office</p>
-                              <p>d. Magelang District Goverment Dashboard App</p>
-                            </div>
-                          </div>
-                        </li>
-                        <li>
-                          <div class="timeline-badge info">
-                            <span class="small fw-bold">16</span>
-                          </div>
-                          <div class="timeline-panel">
-                            <div class="timeline-heading row">
-                              <div class="timeline-title col-sm-12 col-md">
-                                <h5>Production Operator</h5>
-                                <h6>at PT Evercoss Technology Indonesia</h6>
-                              </div>
-                              <p class="small text-right text-danger col-sm-12 col-md">September 2016 - September 2019</p>
-                            </div>
-                            <div class="timeline-body border-top pt-1">
-                              <p>Working as mobile phone assembly operator for the first 6 month, and as packaging operator for 18 month. 
-                                Responsible for packing mobile phones and shipping to warehouses.</p>
-                            </div>
-                          </div>
-                        </li>
-                        <li>
-                          <div class="timeline-badge">
-                            <span class="small fw-bold"></span>
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                </div>
-            </section>
-            <hr class="m-0" />
-
-            <!-- Portfolio-->
-            <section class="resume-section" id="portfolio">
-                <div class="resume-section-content">
-                    <h2 class="">Portfolio</h2>
-                    <p>Here are some Apps I have built.</p>
-                    <div class="row">
-                        <div class="col-md-6 col-sm-12 mb-4">
-                            <div class="card card-info">
-                                <div class="card-header">
-                                    Effective discharge processing App
-                                </div>
-                                <div class="card-body">
-                                    <a class="lightbox" href="assets/img/portfolio/ga-1.png?text=1" data-toggle="lightbox" data-title="Evapotranspiration and Effective discharge processing Web App" data-gallery="gallery">
-                                        <img src="assets/img/portfolio/ga-1.png" alt="effective discharge processing app" class="img-fluid p-0">
-                                    </a>
-                                    <hr>
-                                    <p class="card-text text-justify">Application for calculating evapotranspiration and effective discharge using several methods.</p>
-                                </div>
-                                <div class="card-footer">
-                                    <div class="row justify-content-right">
-                                        <!-- <a target="_blank" href="http://demozoe.epizy.com/GA/" class="btn btn-warning mr-1" data-toggle="tooltip" data-placement="top" title="Demo Apps"><i class="fas fa-tv"></i></a> -->
-                                        <a href="detail_ga.html" class="btn btn-info font-weight-bold" data-toggle="tooltip" data-placement="top" title="Detail Apps">Detail</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-sm-12 mb-4">
-                            <div class="card">
-                                <div class="card-header">
-                                    Point of Sales
-                                </div>
-                                <div class="card-body">
-                                    <a class="lightbox" href="assets/img/portfolio/pos-1.png?text=2" data-toggle="lightbox" data-title="Point of Sales Web App" data-gallery="gallery">
-                                        <img src="assets/img/portfolio/pos-1.png" alt="point of sales web-app" class="img-fluid p-0">
-                                    </a>
-                                    <hr>
-                                    <p class="card-text text-justify">Website-based POS applications, built using php 8 with codeigniter framework 3.</p>
-                                </div>
-                                <div class="card-footer">
-                                    <div class="row justify-content-right">
-                                        <a target="_blank" href="https://github.com/wijoc/Sistem_PoS" class="btn btn-secondary mr-1" data-toggle="tooltip" data-placement="top" title="POS Github Repo"><i class="fab fa-github"></i></a>
-                                        <!-- <a target="_blank" href="http://demozoe.epizy.com/pos/" class="btn btn-warning mr-1" data-toggle="tooltip" data-placement="top" title="Demo POS"><i class="fas fa-tv"></i></a> -->
-                                        <a href="detail_pos.html" class="btn btn-info font-weight-bold" data-toggle="tooltip" data-placement="top" title="Detail POS">Detail</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-sm-12 mb-4">
-                            <div class="card card-info">
-                                <div class="card-header">
-                                    Mining Operation License Tracking Sistem 
-                                </div>
-                                <div class="card-body">
-                                    <a class="lightbox" href="assets/img/portfolio/a_1.png?text=1" data-toggle="lightbox" data-title="Evapotranspiration and Effective discharge processing Web App" data-gallery="gallery">
-                                        <img src="assets/img/portfolio/a_1.png" alt="effective discharge processing app" class="img-fluid p-0">
-                                    </a>
-                                    <hr>
-                                    <p class="card-text text-justify">Web-base application for tracking mining operation license approval proses in Department of Energy and Mineral Resource of Central Java </p>
-                                </div>
-                                <div class="card-footer">
-                                    <div class="row justify-content-right">
-                                        <a href="detail_et.html" class="btn btn-info font-weight-bold" data-toggle="tooltip" data-placement="top" title="Detail E-Tracking">Detail</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-sm-12 mb-4">
-                            <div class="card card-info">
-                                <div class="card-header">
-                                    Unicoland Company Website
-                                </div>
-                                <div class="card-body">
-                                    <a class="lightbox" href="assets/img/portfolio/unico-1.png?text=1" data-toggle="lightbox" data-title="Evapotranspiration and Effective discharge processing Web App" data-gallery="gallery">
-                                        <img src="assets/img/portfolio/unico-1.png" alt="effective discharge processing app" class="img-fluid p-0">
-                                    </a>
-                                    <hr>
-                                    <p class="card-text text-justify">Web-base company profile for Unicoland. Built as static website
-                                        using bootstrap v5 css framework and "Gp." template.</p>
-                                </div>
-                                <div class="card-footer">
-                                    <div class="row justify-content-right">
-                                        <a target="_blank" href="http://unicoland.epizy.com" class="btn btn-warning font-weight-bold" data-toggle="tooltip" data-placement="top" title="Demo Unicoland"><i class="fas fa-tv"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <hr class="m-0" />
         </div>
-        <!-- Bootstrap core JS-->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Third party plugin JS-->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
-        <!-- Ekko Lightbox -->
-        <script src="assets/plugins/ekko-lightbox/ekko-lightbox.min.js"></script>
-        <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
-    </body>
+    </main>
+
+    <footer class="text-center text-xs mono opacity-60 px-6 pb-8">
+        © 2026 Joshua Wicaksono · Built with Tailwind and too much coffee.
+    </footer>
+
+    <script>
+        // Fade sections in when they enter the viewport
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    revealObserver.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+        // Copy the composer command on package cards; the icon turns into a check for a moment
+        document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
+            const icon = btn.querySelector('i');
+            try {
+                await navigator.clipboard.writeText(btn.dataset.copy);
+                icon.className = 'fa-solid fa-check';
+            } catch {
+                icon.className = 'fa-solid fa-xmark';
+            }
+            setTimeout(() => { icon.className = 'fa-regular fa-copy'; }, 1500);
+        }));
+
+        // Highlight the nav link of the section currently on screen
+        const links = document.querySelectorAll('.nav-link');
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('main section[id]').forEach((s) => navObserver.observe(s));
+
+        // About photo stack: endless loop. The card order in the DOM is the photo order;
+        // `current` is the front one, its neighbours (wrapping around) sit left and right.
+        const stack = document.getElementById('photo-stack');
+        const cards = [...stack.querySelectorAll('.stack-card')];
+        const counter = document.getElementById('photo-count');
+        let current = cards.findIndex((c) => c.dataset.pos === 'front');
+
+        function show(i) {
+            const n = cards.length;
+            current = (i + n) % n;
+            cards.forEach((card, k) => {
+                const pos = k === current ? 'front' : k === (current + 1) % n ? 'right' : 'left';
+                card.dataset.pos = pos;
+                card.setAttribute('aria-hidden', pos !== 'front');
+            });
+            counter.textContent = `${current + 1} / ${n}`;
+        }
+
+        document.querySelector('[data-stack="prev"]').addEventListener('click', () => show(current - 1));
+        document.querySelector('[data-stack="next"]').addEventListener('click', () => show(current + 1));
+        let swiped = false; // a swipe ends with a click; don't move twice
+        cards.forEach((card) => card.addEventListener('click', () => {
+            if (swiped) { swiped = false; return; }
+            if (card.dataset.pos === 'left') show(current - 1);
+            if (card.dataset.pos === 'right') show(current + 1);
+        }));
+        stack.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') show(current - 1);
+            if (e.key === 'ArrowRight') show(current + 1);
+        });
+
+        // Swipe on touch screens (vertical scrolling still works: touch-pan-y)
+        let startX = null;
+        stack.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+        stack.addEventListener('pointerup', (e) => {
+            if (startX === null) return;
+            const dx = e.clientX - startX;
+            startX = null;
+            swiped = Math.abs(dx) > 40;
+            if (swiped) show(dx < 0 ? current + 1 : current - 1);
+        });
+        show(current);
+    </script>
+</body>
+
 </html>
