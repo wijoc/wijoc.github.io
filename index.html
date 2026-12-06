@@ -357,19 +357,20 @@
                     <p class="opacity-70">A few things I've built, from government licensing systems to a point-of-sale
                         app with its own REST API.</p>
 
-                    <!-- TODO Hydro Sim: add screenshot and the three URLs -->
                     <article
                         class="group relative bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-[#D9512F] transition duration-300 grid md:grid-cols-5 mt-8">
-                        <div
-                            class="md:col-span-3 md:order-2 aspect-video md:aspect-auto bg-[#F26649]/10 text-[#F26649] flex items-center justify-center text-6xl">
-                            <i class="fa-solid fa-water" aria-hidden="true"></i>
-                        </div>
+                        <div class="md:col-span-3 md:order-2 overflow-hidden"><img
+                                src="assets/img/portfolio/hydro-discharge.png"
+                                alt="Hydro Sim chart comparing observed and simulated river discharge"
+                                class="w-full h-full aspect-video object-cover object-left-top group-hover:scale-[1.03] transition duration-500"
+                                loading="lazy"></div>
                         <div class="md:col-span-2 md:order-1 p-6 md:p-8 flex flex-col gap-3">
-                            <p class="mono text-xs uppercase text-[#B8432A] mb-0">Learning project · Frontend + Backend</p>
+                            <p class="mono text-xs uppercase text-[#B8432A] mb-0">Learning project · Frontend + Backend
+                            </p>
                             <h3 class="font-bold mb-0">Hydro Sim</h3>
-                            <p class="text-sm opacity-80 flex-1">Hydrology simulation web app. I built it to learn
-                                Python and FastAPI on the backend, and to move from Vue 2 to Vue 3 on the front end,
-                                with Pinia handling state and caching.</p>
+                            <p class="text-sm opacity-80 flex-1">Simulates river discharge for a basin with the FJ Mock
+                                and NRECA models, scores them against gauge data, and adds calibration, comparisons and
+                                reports. Started as my way to learn FastAPI and move from Vue 2 to Vue 3.</p>
                             <ul class="flex flex-wrap gap-2 text-xs mono">
                                 <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Python 3</li>
                                 <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">FastAPI</li>
@@ -379,9 +380,15 @@
                                 <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Pinia</li>
                             </ul>
                             <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2 text-sm font-medium">
-                                <a href="#" target="_blank" rel="noopener"
+                                <a href="detail_hydro.html"
                                     class="after:absolute after:inset-0 focus:outline-none text-[#D9512F] group-hover:underline">See
                                     details →</a>
+                                <a href="https://hydrosim.workonmy.site/" target="_blank" rel="noopener"
+                                    class="relative z-10 opacity-70 hover:opacity-100 hover:text-[#D9512F]"><i
+                                        class="fa-solid fa-arrow-up-right-from-square me-1"></i>Live app</a>
+                                <a href="https://api-hydrosim.workonmy.site/docs#/" target="_blank" rel="noopener"
+                                    class="relative z-10 opacity-70 hover:opacity-100 hover:text-[#D9512F]"><i
+                                        class="fa-solid fa-file-code me-1"></i>API docs</a>
                                 <a href="https://github.com/wijoc/persl-hydro-sim-be" target="_blank" rel="noopener"
                                     class="relative z-10 opacity-70 hover:opacity-100 hover:text-[#D9512F]"><i
                                         class="fa-brands fa-github me-1"></i>API Repo</a>
@@ -492,52 +499,73 @@
                     <p class="opacity-70">Composer packages I built at MadeIndonesia to bring Laravel-style tooling to
                         procedural PHP and WordPress projects.</p>
                     <div class="grid md:grid-cols-2 gap-6 mt-6">
-                        <article class="bg-white rounded-xl ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300 p-6 flex flex-col gap-3">
+                        <article
+                            class="bg-white rounded-xl ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300 p-6 flex flex-col gap-3">
                             <div class="flex items-center justify-between gap-3">
-                                <h4 class="mono font-bold text-lg"><i class="fa-solid fa-check-double text-[#F26649] me-2" aria-hidden="true"></i>Validify-MI</h4>
+                                <h4 class="mono font-bold text-lg"><i
+                                        class="fa-solid fa-check-double text-[#F26649] me-2"
+                                        aria-hidden="true"></i>Validify-MI</h4>
                             </div>
-                            <p class="text-sm opacity-80 flex-1">Standalone PHP validation that works in procedural PHP and WordPress: a set of ready-made validation rules, plus data sanitization for WordPress projects. Heavily influenced by Laravel validation and rakit/validation.</p>
+                            <p class="text-sm opacity-80 flex-1">Standalone PHP validation that works in procedural PHP
+                                and WordPress: a set of ready-made validation rules, plus data sanitization for
+                                WordPress projects. Heavily influenced by Laravel validation and rakit/validation.</p>
                             <ul class="flex flex-wrap gap-2 text-xs mono">
                                 <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">PHP</li>
                                 <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">WordPress</li>
                                 <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Validation</li>
                                 <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Sanitization</li>
                             </ul>
-                            <div class="flex items-center gap-2 bg-[#252627] text-[#F5F3EB] rounded-lg ps-4 pe-1.5 py-1.5 mono text-xs">
-                                <code class="flex-1 overflow-x-auto whitespace-nowrap"><span class="opacity-50 select-none">$ </span>composer require wijoc/validify-mi</code>
+                            <div
+                                class="flex items-center gap-2 bg-[#252627] text-[#F5F3EB] rounded-lg ps-4 pe-1.5 py-1.5 mono text-xs">
+                                <code
+                                    class="flex-1 overflow-x-auto whitespace-nowrap"><span class="opacity-50 select-none">$ </span>composer require wijoc/validify-mi</code>
                                 <button type="button" data-copy="composer require wijoc/validify-mi"
                                     class="shrink-0 px-2.5 py-1.5 rounded-md hover:bg-white/10 transition-colors"
-                                    aria-label="Copy install command for Validify-MI"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+                                    aria-label="Copy install command for Validify-MI"><i class="fa-regular fa-copy"
+                                        aria-hidden="true"></i></button>
                             </div>
                             <div class="flex flex-wrap items-center gap-4 text-sm font-medium">
                                 <a href="https://github.com/wijoc/validify-mi" target="_blank" rel="noopener"
-                                    class="text-[#D9512F] hover:underline"><i class="fa-brands fa-github me-1"></i>GitHub</a>
-                                <a href="https://packagist.org/packages/wijoc/validify-mi" target="_blank" rel="noopener"
-                                    class="opacity-70 hover:opacity-100 hover:text-[#D9512F]"><i class="fa-solid fa-box me-1"></i>Packagist</a>
+                                    class="text-[#D9512F] hover:underline"><i
+                                        class="fa-brands fa-github me-1"></i>GitHub</a>
+                                <a href="https://packagist.org/packages/wijoc/validify-mi" target="_blank"
+                                    rel="noopener" class="opacity-70 hover:opacity-100 hover:text-[#D9512F]"><i
+                                        class="fa-solid fa-box me-1"></i>Packagist</a>
                             </div>
                         </article>
-                        <article class="bg-white rounded-xl ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300 p-6 flex flex-col gap-3">
+                        <article
+                            class="bg-white rounded-xl ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300 p-6 flex flex-col gap-3">
                             <div class="flex items-center justify-between gap-3">
-                                <h4 class="mono font-bold text-lg"><i class="fa-solid fa-database text-[#F26649] me-2" aria-hidden="true"></i>MI-grator</h4>
-                                <span class="mono text-xs uppercase bg-[#252627]/5 px-2.5 py-0.5 rounded-full">Beta</span>
+                                <h4 class="mono font-bold text-lg"><i class="fa-solid fa-database text-[#F26649] me-2"
+                                        aria-hidden="true"></i>MI-grator</h4>
+                                <span
+                                    class="mono text-xs uppercase bg-[#252627]/5 px-2.5 py-0.5 rounded-full">Beta</span>
                             </div>
-                            <p class="text-sm opacity-80 flex-1">Database migrations for procedural PHP and WordPress projects. Heavily influenced by Laravel and Symfony migrations, and inspired by CakePHP Phinx.</p>
+                            <p class="text-sm opacity-80 flex-1">Database migrations for procedural PHP and WordPress
+                                projects. Heavily influenced by Laravel and Symfony migrations, and inspired by CakePHP
+                                Phinx.</p>
                             <ul class="flex flex-wrap gap-2 text-xs mono">
                                 <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">PHP</li>
                                 <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">WordPress</li>
-                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Database migration</li>
+                                <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Database migration
+                                </li>
                             </ul>
-                            <div class="flex items-center gap-2 bg-[#252627] text-[#F5F3EB] rounded-lg ps-4 pe-1.5 py-1.5 mono text-xs">
-                                <code class="flex-1 overflow-x-auto whitespace-nowrap"><span class="opacity-50 select-none">$ </span>composer require wijoc/mi-grator</code>
+                            <div
+                                class="flex items-center gap-2 bg-[#252627] text-[#F5F3EB] rounded-lg ps-4 pe-1.5 py-1.5 mono text-xs">
+                                <code
+                                    class="flex-1 overflow-x-auto whitespace-nowrap"><span class="opacity-50 select-none">$ </span>composer require wijoc/mi-grator</code>
                                 <button type="button" data-copy="composer require wijoc/mi-grator"
                                     class="shrink-0 px-2.5 py-1.5 rounded-md hover:bg-white/10 transition-colors"
-                                    aria-label="Copy install command for MI-grator"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+                                    aria-label="Copy install command for MI-grator"><i class="fa-regular fa-copy"
+                                        aria-hidden="true"></i></button>
                             </div>
                             <div class="flex flex-wrap items-center gap-4 text-sm font-medium">
                                 <a href="https://github.com/wijoc/mi-grator" target="_blank" rel="noopener"
-                                    class="text-[#D9512F] hover:underline"><i class="fa-brands fa-github me-1"></i>GitHub</a>
+                                    class="text-[#D9512F] hover:underline"><i
+                                        class="fa-brands fa-github me-1"></i>GitHub</a>
                                 <a href="https://packagist.org/packages/wijoc/mi-grator" target="_blank" rel="noopener"
-                                    class="opacity-70 hover:opacity-100 hover:text-[#D9512F]"><i class="fa-solid fa-box me-1"></i>Packagist</a>
+                                    class="opacity-70 hover:opacity-100 hover:text-[#D9512F]"><i
+                                        class="fa-solid fa-box me-1"></i>Packagist</a>
                             </div>
                         </article>
                     </div>

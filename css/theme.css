@@ -1,4 +1,4 @@
-/* Shared base styles for index2.html and the detail_*.html pages.
+/* Shared base styles for index.html and the detail_*.html pages.
    Layout and colors come from Tailwind utility classes in the markup. */
 
 html {
@@ -93,5 +93,103 @@ section[id] {
         opacity: 1;
         transform: none;
         transition: none;
+    }
+}
+
+/* Wider than its text column, centred on it: lets screenshots show near
+   their native size on detail pages while the prose keeps a readable width */
+.breakout {
+    --breakout-width: min(72rem, 100vw - 3rem);
+    width: var(--breakout-width);
+    margin-inline: calc((100% - var(--breakout-width)) / 2);
+}
+
+/* Screenshot pop-up gallery (js/gallery.js) */
+.gallery {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+}
+
+.gallery::backdrop {
+    background: rgb(37 38 39 / 0.92);
+}
+
+.gallery-figure {
+    height: 100%;
+    margin: 0;
+    padding: 3.5rem 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    pointer-events: none;
+}
+
+.gallery-img {
+    max-width: 100%;
+    max-height: calc(100% - 2.5rem);
+    object-fit: contain;
+    border-radius: 0.5rem;
+    background: #fff;
+    pointer-events: auto;
+}
+
+.gallery-caption {
+    color: #F5F3EB;
+    font-size: 0.8rem;
+    white-space: pre;
+}
+
+.gallery-btn {
+    position: fixed;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    color: #F5F3EB;
+    background: rgb(245 243 235 / 0.12);
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.gallery-btn:hover,
+.gallery-btn:focus-visible {
+    background: #F26649;
+    outline: none;
+}
+
+.gallery-close {
+    top: 0.75rem;
+    right: 0.75rem;
+}
+
+.gallery-prev,
+.gallery-next {
+    top: 50%;
+    translate: 0 -50%;
+}
+
+.gallery-prev {
+    left: 0.75rem;
+}
+
+.gallery-next {
+    right: 0.75rem;
+}
+
+/* On phones the arrows sit at the bottom so they don't cover the image; swiping also works */
+@media (max-width: 640px) {
+    .gallery-prev,
+    .gallery-next {
+        top: auto;
+        bottom: 0.75rem;
+        translate: none;
     }
 }

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Hydro Sim — Joshua Wicaksono</title>
+    <meta name="description"
+        content="A hydrology simulation web app for river basins: FJ Mock and NRECA discharge models, calibration, method comparison and reports. Built with FastAPI, PostgreSQL, Vue 3 and Pinia by Joshua Wicaksono." />
+    <meta name="author" content="Joshua Wicaksono" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Hydro Sim — Joshua Wicaksono" />
+    <meta property="og:description"
+        content="A hydrology simulation web app for river basins, built with FastAPI and Vue 3." />
+    <meta property="og:url" content="https://wijoc.github.io/detail_hydro.html" />
+    <meta property="og:image" content="https://wijoc.github.io/assets/img/portfolio/hydro-discharge.png" />
+
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body class="bg-[#F5F3EB] text-[#252627] pb-24 sm:pb-0">
+
+    <!-- Floating nav: top center on larger screens, bottom dock on phones -->
+    <nav aria-label="Site" class="fixed z-30 left-1/2 -translate-x-1/2 bottom-4 sm:bottom-auto sm:top-4
+                    flex items-center gap-1 p-1.5 rounded-full
+                    bg-[#F5F3EB]/75 backdrop-blur-md ring-1 ring-[#252627]/10 shadow-sm mono text-sm whitespace-nowrap">
+        <a href="index.html" class="flex items-center gap-2 ps-2 pe-3 font-bold" aria-label="Home">
+            <img src="assets/img/avatar.svg" alt="" class="w-7 h-7 pixelated">
+            <span class="hidden sm:inline">Jo.</span>
+        </a>
+        <a href="index.html#projects" class="px-4 py-2 rounded-full hover:text-[#D9512F] transition-colors"><i
+                class="fa-solid fa-arrow-left me-2"></i>Projects</a>
+        <a href="index.html#contact" class="px-4 py-2 rounded-full hover:text-[#D9512F] transition-colors"
+            aria-label="Contact"><i class="fa-solid fa-envelope sm:hidden"></i><span
+                class="hidden sm:inline">Contact</span></a>
+    </nav>
+
+    <main class="px-6 pt-16 sm:pt-32 pb-16">
+        <article class="w-full max-w-3xl mx-auto">
+
+            <header>
+                <p class="mono text-xs uppercase text-[#B8432A] mb-3">Learning project · Frontend + Backend</p>
+                <h1 class="font-bold">Hydro <span class="accent">Sim</span></h1>
+                <p class="text-xl sm:text-2xl font-medium leading-snug">A web app for simulating river discharge in a
+                    basin: from rainfall and climate data to how much water the river can be relied on to carry.</p>
+                <ul class="flex flex-wrap gap-2 text-xs mono mt-6">
+                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Python 3.14</li>
+                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">FastAPI</li>
+                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">SQLAlchemy 2</li>
+                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">PostgreSQL</li>
+                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">NumPy</li>
+                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Vue 3</li>
+                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">TypeScript</li>
+                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Pinia</li>
+                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Leaflet</li>
+                    <li class="bg-[#F26649]/10 text-[#B8432A] px-2.5 py-0.5 rounded-full">Docker</li>
+                </ul>
+                <div class="mt-8 flex flex-wrap items-center gap-3">
+                    <a href="https://hydrosim.workonmy.site/" target="_blank" rel="noopener"
+                        class="bg-[#F26649] px-6 py-3 text-white font-medium rounded-lg hover:bg-[#D9512F] transition-colors"><i
+                            class="fa-solid fa-arrow-up-right-from-square me-2"></i>Live app</a>
+                    <a href="https://api-hydrosim.workonmy.site/docs#/" target="_blank" rel="noopener"
+                        class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors"><i
+                            class="fa-solid fa-file-code me-2"></i>API docs</a>
+                    <a href="https://github.com/wijoc/persl-hydro-sim-be" target="_blank" rel="noopener"
+                        class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors"><i
+                            class="fa-brands fa-github me-2"></i>API repo</a>
+                    <a href="https://github.com/wijoc/persl-hydro-sim-fe" target="_blank" rel="noopener"
+                        class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors"><i
+                            class="fa-brands fa-github me-2"></i>Client-side repo</a>
+                </div>
+            </header>
+
+            <figure class="breakout mt-12 bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 shadow-sm">
+                <img src="assets/img/portfolio/hydro-discharge.png"
+                    alt="Chart comparing observed river discharge with the FJ Mock and NRECA simulations"
+                    class="w-full">
+            </figure>
+
+            <section class="mt-16">
+                <h2 class="font-bold">About</h2>
+                <p class="opacity-80">Hydro Sim takes a river basin, its land use and soil types, and years of
+                    rainfall and climate records, then estimates how much water flows out of it period by period. It
+                    runs two rainfall–runoff models, FJ Mock and NRECA, on the same data and scores both against the
+                    discharge actually measured at the river gauge.</p>
+                <p class="opacity-80">I started it to learn Python and FastAPI on the backend and to move from Vue 2 to
+                    Vue 3 on the front end. It grew into a full app: several organizations share one deployment and
+                    each sees only its own data, with users, roles and per-feature permissions on top.</p>
+                <p class="opacity-80">The API is FastAPI with async SQLAlchemy on PostgreSQL, Alembic for migrations
+                    and APScheduler for background simulation jobs. The hydrology maths runs on NumPy, and reports are
+                    generated as PDF (WeasyPrint), Excel, CSV or JSON. The client is Vue 3 with TypeScript, Vite and
+                    Pinia for state and caching, with Leaflet for the basin maps. The API runs in Docker and deploys
+                    through GitHub Actions; the client is on Vercel.</p>
+            </section>
+
+            <section class="mt-16">
+                <h2 class="font-bold">Features</h2>
+                <div class="grid sm:grid-cols-2 gap-4 mt-6">
+                    <div class="bg-white rounded-xl p-6 ring-1 ring-[#252627]/5">
+                        <h3 class="font-bold text-lg"><i class="fa-solid fa-map-location-dot text-[#F26649] me-2"></i>Basins
+                        </h3>
+                        <ul class="text-sm opacity-80 list-disc ps-5 space-y-1">
+                            <li>Basin boundary polygons on an interactive map</li>
+                            <li>Area, river length and basin parameters</li>
+                            <li>Land use, soil types and infiltration coefficients</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 ring-1 ring-[#252627]/5">
+                        <h3 class="font-bold text-lg"><i class="fa-solid fa-database text-[#F26649] me-2"></i>Datasets
+                        </h3>
+                        <ul class="text-sm opacity-80 list-disc ps-5 space-y-1">
+                            <li>Rainfall, climate and discharge time series</li>
+                            <li>Manual input or Excel upload, with validation</li>
+                            <li>Normalization and Penman evapotranspiration</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 ring-1 ring-[#252627]/5">
+                        <h3 class="font-bold text-lg"><i class="fa-solid fa-water text-[#F26649] me-2"></i>Simulation
+                        </h3>
+                        <ul class="text-sm opacity-80 list-disc ps-5 space-y-1">
+                            <li>FJ Mock and NRECA models, monthly or biweekly</li>
+                            <li>Dependable flow (Q80, Q50, Q20)</li>
+                            <li>Calibration and what-if scenarios</li>
+                            <li>Simulations run as background jobs</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 ring-1 ring-[#252627]/5">
+                        <h3 class="font-bold text-lg"><i class="fa-solid fa-chart-line text-[#F26649] me-2"></i>Analysis
+                        </h3>
+                        <ul class="text-sm opacity-80 list-disc ps-5 space-y-1">
+                            <li>Accuracy scores: NSE, RMSE, PBIAS and R²</li>
+                            <li>Compare methods, projects, or a project against its calibration</li>
+                            <li>Reports as PDF, Excel, CSV or JSON</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-16">
+                <h2 class="font-bold">How a project runs</h2>
+                <dl class="mt-6 bg-white rounded-xl ring-1 ring-[#252627]/5 divide-y divide-[#252627]/5">
+                    <div class="p-5 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="mono font-bold">1. Basin</dt>
+                        <dd class="sm:col-span-2 text-sm opacity-80">Draw or import the catchment boundary and set its
+                            land use and soil types.</dd>
+                    </div>
+                    <div class="p-5 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="mono font-bold">2. Dataset</dt>
+                        <dd class="sm:col-span-2 text-sm opacity-80">Load rainfall, climate and observed discharge. The
+                            API validates and normalizes the series and computes evapotranspiration with Penman.</dd>
+                    </div>
+                    <div class="p-5 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="mono font-bold">3. Project</dt>
+                        <dd class="sm:col-span-2 text-sm opacity-80">Pair a basin with a dataset, pick the methods and
+                            the period length, and run. Each run is scored against the observed discharge.</dd>
+                    </div>
+                    <div class="p-5 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="mono font-bold">4. Refine</dt>
+                        <dd class="sm:col-span-2 text-sm opacity-80">Calibrate the parameters, try scenarios, compare
+                            the results and export a report.</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="mt-16">
+                <h2 class="font-bold">Screenshots</h2>
+                <p class="opacity-70">Taken from the live demo. Click a screenshot to open it full size.</p>
+                <div class="breakout grid gap-10 mt-6" data-gallery>
+                    <figure>
+                        <a href="assets/img/portfolio/hydro-dashboard.png" target="_blank" rel="noopener"
+                            class="block bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300"><img
+                                src="assets/img/portfolio/hydro-dashboard.png"
+                                alt="Dashboard with basin, project and dataset totals and a project status chart"
+                                class="w-full" loading="lazy"></a>
+                        <figcaption class="mono text-xs opacity-60 mt-2">Dashboard</figcaption>
+                    </figure>
+                    <figure>
+                        <a href="assets/img/portfolio/hydro-map.jpg" target="_blank" rel="noopener"
+                            class="block bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300"><img
+                                src="assets/img/portfolio/hydro-map.jpg"
+                                alt="Map of the DAS Plumbon basin boundary with area and river length"
+                                class="w-full" loading="lazy"></a>
+                        <figcaption class="mono text-xs opacity-60 mt-2">Basin map</figcaption>
+                    </figure>
+                    <figure>
+                        <a href="assets/img/portfolio/hydro-project.png" target="_blank" rel="noopener"
+                            class="block bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300"><img
+                                src="assets/img/portfolio/hydro-project.png"
+                                alt="Project page with NSE scores for the FJ Mock and NRECA models"
+                                class="w-full" loading="lazy"></a>
+                        <figcaption class="mono text-xs opacity-60 mt-2">Project and model scores</figcaption>
+                    </figure>
+                    <figure>
+                        <a href="assets/img/portfolio/hydro-project-flow.png" target="_blank" rel="noopener"
+                            class="block bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300"><img
+                                src="assets/img/portfolio/hydro-project-flow.png"
+                                alt="Simulation result with Q80 dependable flow per method and a discharge hydrograph"
+                                class="w-full" loading="lazy"></a>
+                        <figcaption class="mono text-xs opacity-60 mt-2">Dependable flow result</figcaption>
+                    </figure>
+                    <figure>
+                        <a href="assets/img/portfolio/hydro-comparison.png" target="_blank" rel="noopener"
+                            class="block bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300"><img
+                                src="assets/img/portfolio/hydro-comparison.png"
+                                alt="Method comparison of FJ Mock and NRECA by NSE, RMSE, PBIAS and R-squared"
+                                class="w-full" loading="lazy"></a>
+                        <figcaption class="mono text-xs opacity-60 mt-2">Method comparison</figcaption>
+                    </figure>
+                    <figure>
+                        <a href="assets/img/portfolio/hydro-discharge.png" target="_blank" rel="noopener"
+                            class="block bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300"><img
+                                src="assets/img/portfolio/hydro-discharge.png"
+                                alt="Observed discharge against both simulations, with the per-period data table"
+                                class="w-full" loading="lazy"></a>
+                        <figcaption class="mono text-xs opacity-60 mt-2">Observed vs simulated discharge</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <div class="mt-20 flex flex-wrap items-center gap-3">
+                <a href="index.html#projects"
+                    class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors"><i
+                        class="fa-solid fa-arrow-left me-2"></i>All projects</a>
+                <a href="index.html#contact"
+                    class="bg-[#F26649] px-6 py-3 text-white font-medium rounded-lg hover:bg-[#D9512F] transition-colors">Let’s
+                    Talk</a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="text-center text-xs mono opacity-60 px-6 pb-8">
+        © 2026 Joshua Wicaksono · Built with Tailwind and too much coffee.
+    </footer>
+    <script src="js/gallery.js" defer></script>
+</body>
+
+</html>

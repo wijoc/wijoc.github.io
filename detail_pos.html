@@ -32,13 +32,13 @@
     <nav aria-label="Site" class="fixed z-30 left-1/2 -translate-x-1/2 bottom-4 sm:bottom-auto sm:top-4
                     flex items-center gap-1 p-1.5 rounded-full
                     bg-[#F5F3EB]/75 backdrop-blur-md ring-1 ring-[#252627]/10 shadow-sm mono text-sm whitespace-nowrap">
-        <a href="index2.html" class="flex items-center gap-2 ps-2 pe-3 font-bold" aria-label="Home">
+        <a href="index.html" class="flex items-center gap-2 ps-2 pe-3 font-bold" aria-label="Home">
             <img src="assets/img/avatar.svg" alt="" class="w-7 h-7 pixelated">
             <span class="hidden sm:inline">Jo.</span>
         </a>
-        <a href="index2.html#projects" class="px-4 py-2 rounded-full hover:text-[#D9512F] transition-colors"><i
+        <a href="index.html#projects" class="px-4 py-2 rounded-full hover:text-[#D9512F] transition-colors"><i
                 class="fa-solid fa-arrow-left me-2"></i>Projects</a>
-        <a href="index2.html#contact" class="px-4 py-2 rounded-full hover:text-[#D9512F] transition-colors"
+        <a href="index.html#contact" class="px-4 py-2 rounded-full hover:text-[#D9512F] transition-colors"
             aria-label="Contact"><i class="fa-solid fa-envelope sm:hidden"></i><span
                 class="hidden sm:inline">Contact</span></a>
     </nav>
@@ -67,7 +67,7 @@
                 </div>
             </header>
 
-            <figure class="mt-12 bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 shadow-sm">
+            <figure class="breakout mt-12 bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 shadow-sm">
                 <img src="assets/img/portfolio/pos-1.png" alt="Point of sales dashboard for the owner role"
                     class="w-full">
             </figure>
@@ -165,43 +165,43 @@
             <section class="mt-16">
                 <h2 class="font-bold">Screenshots</h2>
                 <p class="opacity-70">Click a screenshot to open it full size.</p>
-                <div class="grid sm:grid-cols-2 gap-6 mt-6">
+                <div class="breakout grid gap-10 mt-6" data-gallery>
                     <figure>
                         <a href="assets/img/portfolio/pos-1.png" target="_blank" rel="noopener"
                             class="block bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300"><img
                                 src="assets/img/portfolio/pos-1.png" alt="Owner dashboard"
-                                class="w-full aspect-video object-cover object-top" loading="lazy"></a>
+                                class="w-full" loading="lazy"></a>
                         <figcaption class="mono text-xs opacity-60 mt-2">Owner dashboard</figcaption>
                     </figure>
                     <figure>
                         <a href="assets/img/portfolio/pos-2.png" target="_blank" rel="noopener"
                             class="block bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300"><img
                                 src="assets/img/portfolio/pos-2.png" alt="Product stock list"
-                                class="w-full aspect-video object-cover object-top" loading="lazy"></a>
+                                class="w-full" loading="lazy"></a>
                         <figcaption class="mono text-xs opacity-60 mt-2">Product stock</figcaption>
                     </figure>
                     <figure>
                         <a href="assets/img/portfolio/pos-3.png" target="_blank" rel="noopener"
                             class="block bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300"><img
                                 src="assets/img/portfolio/pos-3.png" alt="Supplier contact list"
-                                class="w-full aspect-video object-cover object-top" loading="lazy"></a>
+                                class="w-full" loading="lazy"></a>
                         <figcaption class="mono text-xs opacity-60 mt-2">Supplier contacts</figcaption>
                     </figure>
                     <figure>
                         <a href="assets/img/portfolio/pos-4.png" target="_blank" rel="noopener"
                             class="block bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300"><img
                                 src="assets/img/portfolio/pos-4.png" alt="Installment records"
-                                class="w-full aspect-video object-cover object-top" loading="lazy"></a>
+                                class="w-full" loading="lazy"></a>
                         <figcaption class="mono text-xs opacity-60 mt-2">Installment records</figcaption>
                     </figure>
                 </div>
             </section>
 
             <div class="mt-20 flex flex-wrap items-center gap-3">
-                <a href="index2.html#projects"
+                <a href="index.html#projects"
                     class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors"><i
                         class="fa-solid fa-arrow-left me-2"></i>All projects</a>
-                <a href="index2.html#contact"
+                <a href="index.html#contact"
                     class="bg-[#F26649] px-6 py-3 text-white font-medium rounded-lg hover:bg-[#D9512F] transition-colors">Let’s
                     Talk</a>
             </div>
@@ -211,6 +211,7 @@
     <footer class="text-center text-xs mono opacity-60 px-6 pb-8">
         © 2026 Joshua Wicaksono · Built with Tailwind and too much coffee.
     </footer>
+    <script src="js/gallery.js" defer></script>
 </body>
 
 </html>
