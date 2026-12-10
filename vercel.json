@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/hydro-simulation", "destination": "/detail_hydro-sim" },
+    { "source": "/point-of-sales", "destination": "/detail_point-of-sales" },
+    { "source": "/mining-tracking", "destination": "/detail_mining-tracking" },
+    { "source": "/discharge-processing", "destination": "/detail_discharge-processing" }
+  ]
+}
