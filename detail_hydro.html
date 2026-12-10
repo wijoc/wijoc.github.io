@@ -30,7 +30,8 @@
 <body class="bg-[#F5F3EB] text-[#252627] pb-24 sm:pb-0">
 
     <!-- Floating nav: top center on larger screens, bottom dock on phones -->
-    <nav aria-label="Site" class="fixed z-30 left-1/2 -translate-x-1/2 bottom-4 sm:bottom-auto sm:top-4
+    <nav aria-label="Site"
+        class="fixed z-30 left-1/2 -translate-x-1/2 bottom-4 sm:bottom-auto sm:top-4
                     flex items-center gap-1 p-1.5 rounded-full
                     bg-[#F5F3EB]/75 backdrop-blur-md ring-1 ring-[#252627]/10 shadow-sm mono text-sm whitespace-nowrap">
         <a href="index.html" class="flex items-center gap-2 ps-2 pe-3 font-bold" aria-label="Home">
@@ -71,6 +72,9 @@
                     <a href="https://api-hydrosim.workonmy.site/docs#/" target="_blank" rel="noopener"
                         class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors"><i
                             class="fa-solid fa-file-code me-2"></i>API docs</a>
+                    <a href="assets/sample-hydro-sim-report.pdf" target="_blank" rel="noopener"
+                        class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors"><i
+                            class="fa-solid fa-file-pdf me-2"></i>Sample report (PDF)</a>
                     <a href="https://github.com/wijoc/persl-hydro-sim-be" target="_blank" rel="noopener"
                         class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors"><i
                             class="fa-brands fa-github me-2"></i>API repo</a>
@@ -86,27 +90,147 @@
                     class="w-full">
             </figure>
 
-            <section class="mt-16">
+            <section id="about" class="mt-16">
                 <h2 class="font-bold">About</h2>
-                <p class="opacity-80">Hydro Sim takes a river basin, its land use and soil types, and years of
-                    rainfall and climate records, then estimates how much water flows out of it period by period. It
-                    runs two rainfall–runoff models, FJ Mock and NRECA, on the same data and scores both against the
-                    discharge actually measured at the river gauge.</p>
-                <p class="opacity-80">I started it to learn Python and FastAPI on the backend and to move from Vue 2 to
-                    Vue 3 on the front end. It grew into a full app: several organizations share one deployment and
-                    each sees only its own data, with users, roles and per-feature permissions on top.</p>
-                <p class="opacity-80">The API is FastAPI with async SQLAlchemy on PostgreSQL, Alembic for migrations
-                    and APScheduler for background simulation jobs. The hydrology maths runs on NumPy, and reports are
-                    generated as PDF (WeasyPrint), Excel, CSV or JSON. The client is Vue 3 with TypeScript, Vite and
-                    Pinia for state and caching, with Leaflet for the basin maps. The API runs in Docker and deploys
-                    through GitHub Actions; the client is on Vercel.</p>
+                <p class="opacity-80">Hydro Sim estimates how much water flows out of a river basin over time, using
+                    its land use, soil types, and years of rainfall and climate records. It runs two rainfall-runoff
+                    models, FJ Mock and NRECA, on the same data and scores both against the discharge actually measured
+                    at the river gauge.</p>
+                <p class="opacity-80">You can also:</p>
+                <ul class="opacity-80 list-disc ps-5 space-y-1">
+                    <li>View the basin area on a map</li>
+                    <li>Compare projects, sub-scenarios, and calibrations</li>
+                    <li>Export results to PDF, Excel, CSV, or JSON, handy for your paper</li>
+                </ul>
+                <p class="opacity-80">Multiple organizations can share one deployment. Each sees only its own data, with
+                    users, roles, and per-feature permissions.</p>
             </section>
 
-            <section class="mt-16">
+            <section id="why" class="mt-16">
+                <h2 class="font-bold">Why I built it</h2>
+                <p class="opacity-80">This started as a friend's freelance project back in 2019 (credit to <a
+                        href="https://www.linkedin.com/in/rachmatirfanm/" target="_blank" rel="noopener"
+                        class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Rachmat Irfan</a>).
+                    Sadly, we never finished or shipped it.</p>
+                <p class="opacity-80">In early 2026, things were quiet at my day job, so I had a lot of room to filled
+                    something new. I wanted to
+                    learn Python and FastAPI, and move from Vue 2 to Vue 3. I learn by doing, so, armed with a little
+                    Vue 2 experience and an amazing Python course from <a
+                        href="https://www.linkedin.com/company/programmer-zaman-now/" target="_blank" rel="noopener"
+                        class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Programmer Zaman Now</a>
+                    that I bought with my own saving in this economy <small>(insert-sad-emoji-here)</small>, I made the
+                    brilliant decision to
+                    rebuild one of the most ambitious projects I had. After researching hydrology, the stack, and who
+                    might use it, I started on the API in June.</p>
+                <p class="opacity-80">I know, I know, learning a language and its framework at the same time is a bad
+                    idea. But I'm a slow learner without much time, and as Tony Stark said, "Sometimes you gotta run
+                    before you can walk." I took that personally, lol. Please don't follow my method ya.</p>
+            </section>
+
+            <section id="ai" class="mt-16">
+                <h2 class="font-bold">Did I use AI?</h2>
+                <p class="opacity-80">Yes, BUT I didn't vibe code the whole thing, I promise. I learned the tech stack,
+                    the evapotranspiration methods (Penman and Penman Modifikasi), and the FJ Mock and NRECA
+                    calculations. Since hydrology is new to me, AI helped me find formulas that fit Indonesian standards
+                    and create dummy basin and rainfall data that's as realistic as possible.</p>
+                <p class="opacity-80">I still read a LOT of journals, though, some from the old project's client and
+                    some salvaged from online forums.</p>
+                <p class="opacity-80">Key references and background reading:</p>
+                <ul class="text-sm opacity-80 list-disc ps-5 space-y-2">
+                    <li><a href="https://www.fao.org/3/X0490E/X0490E00.HTM" target="_blank" rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Allen, R. G.,
+                            Pereira,
+                            L. S., Raes, D., &amp; Smith, M. (1998). Crop Evapotranspiration, FAO Irrigation and
+                            Drainage
+                            Paper 56.</a></li>
+                    <li><a href="https://doi.org/10.14710/teknik.v46i1.67951" target="_blank" rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Hidayat, M., &amp;
+                            Nugroho, H. (2025). Comparison of Rainfall-Runoff Models with F.J. Mock and NRECA to
+                            Determine
+                            Water Availability of Rukoh Reservoir, Aceh. Teknik, 46(1), 73–86.</a></li>
+                    <li><a href="https://doi.org/10.24167/praxis.v7i2.13223" target="_blank" rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Santosa, B., &amp;
+                            Wahyuni, M. (2025). Kajian Sensitivitas Parameter Model F.J. Mock untuk Analisis
+                            Ketersediaan
+                            Air. Praxis, 7(2), 164–172.</a></li>
+                    <li><a href="https://doi.org/10.21776/ub.jtresda.2021.001.01.05" target="_blank" rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Widyaningsih, K. W.,
+                            Harisuseno, D., &amp; Soetopo, W. (2021). Perbandingan Metode FJ. Mock dan NRECA untuk
+                            Transformasi Hujan Menjadi Debit pada DAS Metro Kabupaten Malang. JTRESDA, 1(1), 52–61.</a>
+                    </li>
+                    <li><a href="https://doi.org/10.21776/ub.jtresda.2022.002.02.24" target="_blank" rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Anindya, D. P.,
+                            Suhartanto, E., &amp; Fidari, J. S. (2022). Perbandingan Metode Alih Ragam Hujan Menjadi
+                            Debit
+                            dengan FJ. Mock dan NRECA di DAS Welang Kabupaten Pasuruan. JTRESDA, 2(2).</a></li>
+                    <li><a href="https://luk.staff.ugm.ac.id/atur/sda/kp/KP01-PerencanaanJaringanIrigasi.pdf"
+                            target="_blank" rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Kementerian Pekerjaan
+                            Umum, Direktorat Jenderal Sumber Daya Air (2013). Kriteria Perencanaan Irigasi KP-01:
+                            Perencanaan Jaringan Irigasi, Lampiran III, A.3.3.3 (Mock: pp. 199–205; NRECA: pp.
+                            206–211).</a> Copy hosted on a UGM webpage.</li>
+                    <li><a href="https://akses-sni.bsn.go.id/" target="_blank" rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Badan Standardisasi
+                            Nasional (2012). SNI 7745:2012: Tata cara penghitungan evapotranspirasi tanaman acuan dengan
+                            metode Penman-Monteith.</a> Available through the BSN SNI portal (search "7745").</li>
+                </ul>
+            </section>
+
+            <section id="stack" class="mt-16">
+                <h2 class="font-bold">Under the hood</h2>
+                <ul class="opacity-80 list-disc ps-5 space-y-1">
+                    <li><span class="font-medium">Back-end:</span> FastAPI, async SQLAlchemy, PostgreSQL, Alembic,
+                        NumPy,
+                        WeasyPrint for PDFs</li>
+                    <li><span class="font-medium">Background jobs:</span> APScheduler (honestly, I'm still learning how
+                        this works)</li>
+                    <li><span class="font-medium">Front-end:</span> Vue 3, TypeScript, Vite, Pinia, Leaflet</li>
+                    <li><span class="font-medium">Deployment:</span> API in Docker with PostgreSQL on the host, client
+                        on
+                        Vercel, both through GitHub Actions</li>
+                </ul>
+                <p class="opacity-80">I tried to follow the conventions of each language and framework, like atomic
+                    design on the front-end and a feature-driven structure on the API. If you spot something off, kindly
+                    let me know!</p>
+            </section>
+
+            <section id="try-it" class="mt-16 bg-[#F26649]/10 rounded-xl p-6 sm:p-8 ring-1 ring-[#F26649]/20">
+                <h2 class="font-bold"><i class="fa-solid fa-flask text-[#F26649] me-2"></i>Try it</h2>
+                <div class="mt-4 bg-white rounded-lg ring-1 ring-[#252627]/5 divide-y divide-[#252627]/5">
+                    <div class="p-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <span class="mono text-xs uppercase opacity-60">Login</span>
+                        <span class="sm:col-span-2 mono text-sm break-all">preview.user1@hydrosim.workonmy.site
+                            <span class="opacity-50">or</span> preview.user1</span>
+                    </div>
+                    <div class="p-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <span class="mono text-xs uppercase opacity-60">Password</span>
+                        <span class="sm:col-span-2 mono text-sm break-all">previewuser1@2026</span>
+                    </div>
+                </div>
+                <a href="https://hydrosim.workonmy.site" target="_blank" rel="noopener"
+                    class="inline-block mt-6 bg-[#F26649] px-6 py-3 text-white font-medium rounded-lg hover:bg-[#D9512F] transition-colors"><i
+                        class="fa-solid fa-arrow-up-right-from-square me-2"></i>Open hydrosim.workonmy.site</a>
+                <p class="opacity-80 mt-6">It runs on a tiny server (1 CPU, 1 GB RAM), so please cut me some slack if
+                    it's
+                    slow, hehe. Want your own organization? <a href="index.html#contact"
+                        class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Contact me</a>, or find
+                    my
+                    other contacts on the <a href="index.html"
+                        class="text-[#D9512F] underline underline-offset-2 hover:no-underline">home page</a>. You can
+                    also clone the repository (<a href="https://github.com/wijoc/persl-hydro-sim-be" target="_blank"
+                        rel="noopener" class="text-[#D9512F] underline underline-offset-2 hover:no-underline">API</a>,
+                    <a href="https://github.com/wijoc/persl-hydro-sim-fe" target="_blank" rel="noopener"
+                        class="text-[#D9512F] underline underline-offset-2 hover:no-underline">client</a>) and run it
+                    locally.
+                </p>
+            </section>
+
+            <section id="features" class="mt-16">
                 <h2 class="font-bold">Features</h2>
                 <div class="grid sm:grid-cols-2 gap-4 mt-6">
                     <div class="bg-white rounded-xl p-6 ring-1 ring-[#252627]/5">
-                        <h3 class="font-bold text-lg"><i class="fa-solid fa-map-location-dot text-[#F26649] me-2"></i>Basins
+                        <h3 class="font-bold text-lg"><i
+                                class="fa-solid fa-map-location-dot text-[#F26649] me-2"></i>Basins
                         </h3>
                         <ul class="text-sm opacity-80 list-disc ps-5 space-y-1">
                             <li>Basin boundary polygons on an interactive map</li>
@@ -120,17 +244,17 @@
                         <ul class="text-sm opacity-80 list-disc ps-5 space-y-1">
                             <li>Rainfall, climate and discharge time series</li>
                             <li>Manual input or Excel upload, with validation</li>
-                            <li>Normalization and Penman evapotranspiration</li>
+                            <li>Potential evapotranspiration (ETo) using Penman-Monteith or Penman Modifikasi</li>
                         </ul>
                     </div>
                     <div class="bg-white rounded-xl p-6 ring-1 ring-[#252627]/5">
-                        <h3 class="font-bold text-lg"><i class="fa-solid fa-water text-[#F26649] me-2"></i>Simulation
+                        <h3 class="font-bold text-lg"><i class="fa-solid fa-water text-[#F26649] me-2"></i>Project,
+                            Simulation, and Calibration
                         </h3>
                         <ul class="text-sm opacity-80 list-disc ps-5 space-y-1">
                             <li>FJ Mock and NRECA models, monthly or biweekly</li>
                             <li>Dependable flow (Q80, Q50, Q20)</li>
-                            <li>Calibration and what-if scenarios</li>
-                            <li>Simulations run as background jobs</li>
+                            <li>Re-run the calculation by creating a calibration or sub-scenario project</li>
                         </ul>
                     </div>
                     <div class="bg-white rounded-xl p-6 ring-1 ring-[#252627]/5">
@@ -139,13 +263,16 @@
                         <ul class="text-sm opacity-80 list-disc ps-5 space-y-1">
                             <li>Accuracy scores: NSE, RMSE, PBIAS and R²</li>
                             <li>Compare methods, projects, or a project against its calibration</li>
-                            <li>Reports as PDF, Excel, CSV or JSON</li>
+                            <li>Reports as PDF, Excel, CSV or JSON (<a href="assets/sample-hydro-sim-report.pdf"
+                                    target="_blank" rel="noopener"
+                                    class="text-[#D9512F] underline underline-offset-2 hover:no-underline">sample
+                                    PDF</a>)</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <section class="mt-16">
+            <section id="workflow" class="mt-16">
                 <h2 class="font-bold">How a project runs</h2>
                 <dl class="mt-6 bg-white rounded-xl ring-1 ring-[#252627]/5 divide-y divide-[#252627]/5">
                     <div class="p-5 sm:grid sm:grid-cols-3 sm:gap-4">
@@ -164,14 +291,14 @@
                             the period length, and run. Each run is scored against the observed discharge.</dd>
                     </div>
                     <div class="p-5 sm:grid sm:grid-cols-3 sm:gap-4">
-                        <dt class="mono font-bold">4. Refine</dt>
+                        <dt class="mono font-bold">4. Calibrate</dt>
                         <dd class="sm:col-span-2 text-sm opacity-80">Calibrate the parameters, try scenarios, compare
                             the results and export a report.</dd>
                     </div>
                 </dl>
             </section>
 
-            <section class="mt-16">
+            <section id="screenshots" class="mt-16">
                 <h2 class="font-bold">Screenshots</h2>
                 <p class="opacity-70">Taken from the live demo. Click a screenshot to open it full size.</p>
                 <div class="breakout grid gap-10 mt-6" data-gallery>
@@ -187,16 +314,16 @@
                         <a href="assets/img/portfolio/hydro-map.jpg" target="_blank" rel="noopener"
                             class="block bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300"><img
                                 src="assets/img/portfolio/hydro-map.jpg"
-                                alt="Map of the DAS Plumbon basin boundary with area and river length"
-                                class="w-full" loading="lazy"></a>
+                                alt="Map of the DAS Plumbon basin boundary with area and river length" class="w-full"
+                                loading="lazy"></a>
                         <figcaption class="mono text-xs opacity-60 mt-2">Basin map</figcaption>
                     </figure>
                     <figure>
                         <a href="assets/img/portfolio/hydro-project.png" target="_blank" rel="noopener"
                             class="block bg-white rounded-xl overflow-hidden ring-1 ring-[#252627]/5 hover:ring-[#F26649]/40 hover:shadow-lg transition duration-300"><img
                                 src="assets/img/portfolio/hydro-project.png"
-                                alt="Project page with NSE scores for the FJ Mock and NRECA models"
-                                class="w-full" loading="lazy"></a>
+                                alt="Project page with NSE scores for the FJ Mock and NRECA models" class="w-full"
+                                loading="lazy"></a>
                         <figcaption class="mono text-xs opacity-60 mt-2">Project and model scores</figcaption>
                     </figure>
                     <figure>
@@ -226,6 +353,70 @@
                 </div>
             </section>
 
+            <section id="license" class="mt-16">
+                <h2 class="font-bold">Documentation &amp; license</h2>
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                    <a href="assets/hydro-sim-flowchart.pdf" download="HydroSim-Flowchart.pdf"
+                        class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors"><i
+                            class="fa-solid fa-diagram-project me-2"></i>Flowchart (PDF)</a>
+                    <a href="assets/hydro-sim-erd.pdf" download="HydroSim-ERD.pdf"
+                        class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors"><i
+                            class="fa-solid fa-sitemap me-2"></i>ERD (PDF)</a>
+                </div>
+                <ul class="mt-6 space-y-2 opacity-80">
+                    <li><i class="fa-solid fa-code text-[#F26649] me-2"></i><span class="font-medium">Source
+                            code:</span>
+                        <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank"
+                            rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">PolyForm
+                            Noncommercial
+                            License 1.0.0</a>
+                    </li>
+                    <li><i class="fa-solid fa-file-lines text-[#F26649] me-2"></i><span
+                            class="font-medium">Documentation</span>
+                        (ERDs, flowcharts, diagrams, and other project documents):
+                        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">CC BY-NC-SA 4.0</a>
+                    </li>
+                </ul>
+                <p class="opacity-80">Use it and study it for non-commercial purposes, but please don't sell it. Help me
+                    improve it instead by opening a GitHub issue.</p>
+                <p class="opacity-80">If you use the results in research, please verify them against the original
+                    references first.</p>
+            </section>
+
+            <section id="thanks" class="mt-16">
+                <h2 class="font-bold">Special thanks</h2>
+                <ul class="opacity-80 list-disc ps-5 space-y-1">
+                    <li><a href="https://www.linkedin.com/in/rachmatirfanm/" target="_blank" rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Rachmat Irfan</a> for
+                        the original project.</li>
+                    <li><a href="https://www.linkedin.com/in/frumentius-daneswara/" target="_blank" rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Frumentius Danes</a>
+                        for helping me learning VueJS 3</li>
+                    <li><a href="https://www.linkedin.com/in/dicky54putra/" target="_blank" rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Dicky Saputra</a>,
+                        and
+                        <a href="https://www.linkedin.com/in/dimas-radityo-818483210/" target="_blank" rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Dimas Radityo</a> for
+                        guiding me through front-end and atomic design.
+                    </li>
+                    <li><a href="https://www.linkedin.com/in/agungukfah/" target="_blank" rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Agung</a> for helpful
+                        discussion about backend structure and python/fastAPI convention.</li>
+                    <li><a href="https://www.linkedin.com/in/ketymesa-agiil-fadhillah-b79983165/" target="_blank"
+                            rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Ketymesa
+                            Agiil Fadhillah</a> for helping as discussion buddy on the Dashboard design, and for not
+                        getting mad when I used AI to build it, hehe.</li>
+                    <li><a href="https://www.linkedin.com/company/programmer-zaman-now/" target="_blank" rel="noopener"
+                            class="text-[#D9512F] underline underline-offset-2 hover:no-underline">Programmer Zaman
+                            Now</a> and Pak Eko Khannedy for the affordable yet very, very comprehensive Python course.
+                    </li>
+                    <li>My current company for not minding that I used the quiet time to learn python.</li>
+                </ul>
+            </section>
+
             <div class="mt-20 flex flex-wrap items-center gap-3">
                 <a href="index.html#projects"
                     class="bg-[#252627]/5 px-6 py-3 font-medium rounded-lg hover:bg-[#252627]/10 transition-colors"><i
@@ -234,6 +425,13 @@
                     class="bg-[#F26649] px-6 py-3 text-white font-medium rounded-lg hover:bg-[#D9512F] transition-colors">Let’s
                     Talk</a>
             </div>
+
+            <footer id="closing" class="mt-16 pt-10 border-t border-[#252627]/10 text-center">
+                <p class="opacity-80 max-w-xl mx-auto">I hope this helps someone with their study, works as a reference,
+                    or maybe motivates you to learn something new.</p>
+                <p class="opacity-80 mt-4">Catch you on my next project, I hope. Cheers,</p>
+                <p class="mono text-sm text-[#B8432A] mt-1">Jo, YourLocalCodeMechanic</p>
+            </footer>
         </article>
     </main>
 
